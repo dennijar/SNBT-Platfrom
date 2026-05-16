@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNBT Prep - Excellence in Education</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: '#607AFB',
+            accent: '#135bec',
+            'background-light': '#f5f6f8',
+            'background-dark': '#0f1323',
+          },
+          fontFamily: {
+            display: ['Lexend', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    
+    .active-glow {
+      box-shadow: 0 0 20px rgba(96, 122, 251, 0.15);
+    }
+    
+    .dark .active-glow {
+      box-shadow: 0 0 20px rgba(96, 122, 251, 0.3);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+    }
+    
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .progress-bar {
+      transition: width 0.8s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark transition-colors duration-300">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Konfigurasi Supabase
+    const SUPABASE_URL = 'https://fwrrbwfagifxeptrkwkn.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3cnJid2ZhZ2lmeGVwdHJrd2tuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk1MzgxMzcsImV4cCI6MjA4NTExNDEzN30.e6oSBkUbQnxAP926_ZC-v6vEfnQFF4-WoApIY-RLuP8';
+    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Dummy Data
+    const examData = {
+      questions: [
+        {
+          id: 1,
+          category: "Penalaran Umum",
+          difficulty: "Mudah",
+          timeSpent: "28d",
+          text: "Manakah dari pernyataan berikut yang merupakan contoh argumen deduktif yang valid?",
+          isCorrect: true,
+          options: [
+            "Semua manusia adalah makhluk hidup. Socrates adalah manusia. Maka, Socrates adalah makhluk hidup.",
+            "Beberapa kucing berwarna hitam. Tom adalah kucing. Maka, Tom berwarna hitam.",
+            "Kebanyakan mahasiswa rajin belajar. Budi adalah mahasiswa. Maka, Budi rajin belajar.",
+            "Jika hujan, tanah basah. Tanah basah. Maka, hujan."
+          ],
+          correctAnswer: 0,
+          userAnswer: 0,
+          solution: {
+            steps: [
+              "Argumen deduktif yang valid adalah ketika kesimpulan logis mengikuti dari premis-premisnya.",
+              "Opsi A adalah valid: Premis mayor (Semua manusia...) + Premis minor (Socrates adalah...) = Kesimpulan logis.",
+              "Opsi B salah: Dari 'beberapa' tidak bisa menyimpulkan tentang Tom spesifik.",
+              "Opsi D adalah fallacy: Affirming the consequent. Hanya karena hasilnya benar tidak berarti penyebabnya benar."
+            ],
+            tip: "Ingat: Valid deduktif berarti premis pasti menghasilkan kesimpulan yang pasti benar."
+          }
+        },
+        {
+          id: 2,
+          category: "Penalaran Matematika",
+          difficulty: "Sulit",
+          timeSpent: "145d",
+          text: "Sebuah kolam berbentuk tabung memiliki jari-jari 7m dan kedalaman 2m. Jika kolam tersebut diisi air sebanyak 3/4 dari kapasitas maksimalnya, berapakah volume air dalam kolam tersebut?",
+          isCorrect: false,
+          options: [
+            "231 m³",
+            "308 m³",
+            "231 m³",
+            "154 m³",
+            "462 m³"
+          ],
+          correctAnswer: 2,
+          userAnswer: 0,
+          solution: {
+            steps: [
+              "Rumus Volume Tabung: V = π × r² × t",
+              "Kapasitas Maksimal: V = (22/7) × 7² × 2 = 308 m³",
+              "Volume Air (3/4 bagian): 3/4 × 308 = 231 m³"
+            ],
+            tip: "Perhatikan satuan dan pembulatan pada soal IRT berbobor tinggi."
+          }
+        }
+      ]
+    };
+
+    // Main App Component
+    function App() {
+      const [currentPage, setCurrentPage] = useState('dashboard');
+      const [darkMode, setDarkMode] = useState(false);
+      const [selectedTryOut, setSelectedTryOut] = useState(null);
+
+      useEffect(() => {
+        if (darkMode) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }, [darkMode]);
+
+      const handleSelectTryOut = (tryOutId) => {
+        setSelectedTryOut(tryOutId);
+        setCurrentPage('token-verification');
+      };
+
+      const handleTokenVerification = () => {
+        setCurrentPage('subtest-selection');
+      };
+
+      const handleStartSubtest = () => {
+        setCurrentPage('exam');
+      };
+
+      return (
+        <div className="flex h-screen overflow-hidden">
+          <Sidebar currentPage={currentPage} setCurrentPage={setCurrentPage} darkMode={darkMode} setDarkMode={setDarkMode} />
+          
+          <div className="flex-1 overflow-auto">
+            {currentPage === 'dashboard' && <Dashboard setCurrentPage={setCurrentPage} darkMode={darkMode} setDarkMode={setDarkMode} />}
+            {currentPage === 'tryout' && <TryOutCatalog handleSelectTryOut={handleSelectTryOut} darkMode={darkMode} setDarkMode={setDarkMode} />}
+            {currentPage === 'token-verification' && (
+              <TokenVerification 
+                selectedTryOut={selectedTryOut}
+                handleTokenVerification={handleTokenVerification}
+                setCurrentPage={setCurrentPage}
+                darkMode={darkMode}
+                setDarkMode={setDarkMode}
+              />
+            )}
+            {currentPage === 'subtest-selection' && (
+              <SubtestSelection 
+                setCurrentPage={setCurrentPage}
+                handleStartSubtest={handleStartSubtest}
+                darkMode={darkMode}
+                setDarkMode={setDarkMode}
+              />
+            )}
+            {currentPage === 'history' && <History darkMode={darkMode} setDarkMode={setDarkMode} />}
+            {currentPage === 'major-navigator' && <MajorNavigator darkMode={darkMode} setDarkMode={setDarkMode} />}
+            {currentPage === 'exam' && <ExamInterface setCurrentPage={setCurrentPage} />}
+            {currentPage === 'analysis' && <Analysis setCurrentPage={setCurrentPage} />}
+          </div>
+        </div>
+      );
+    }
+
+    // Sidebar Component
+    function Sidebar({ currentPage, setCurrentPage, darkMode, setDarkMode }) {
+      const menuItems = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
+        { id: 'tryout', label: 'Try Outs', icon: 'quiz' },
+        { id: 'history', label: 'History', icon: 'history' },
+        { id: 'Navigasi Jurusan', label: 'Navigasi Jurusan', icon: 'explore' },
+      ];
+
+      return (
+        <aside className="w-64 flex-shrink-0 border-r border-[#dbdfe6] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] flex flex-col justify-between p-4">
+          <div className="flex flex-col gap-8">
+            <div className="flex gap-3 items-center px-2">
+              <div className="bg-primary rounded-lg p-2 text-white">
+                <span className="material-symbols-outlined">school</span>
+              </div>
+              <div className="flex flex-col">
+                <h1 className="text-primary dark:text-white text-lg font-bold leading-tight">SNBT Prep</h1>
+                <p className="text-[#616f89] text-xs font-normal">Excellence in Education</p>
+              </div>
+            </div>
+
+            <nav className="flex flex-col gap-2">
+              {menuItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setCurrentPage(item.id)}
+                  className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
+                    currentPage === item.id
+                      ? 'bg-[#f0f2f4] dark:bg-primary/20 text-primary dark:text-white'
+                      : 'hover:bg-[#f0f2f4] dark:hover:bg-[#2d3748] text-[#616f89]'
+                  }`}
+                >
+                  <span className="material-symbols-outlined">{item.icon}</span>
+                  <p className="text-sm font-medium">{item.label}</p>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <button 
+              onClick={() => setCurrentPage('tryout')}
+              className="w-full flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary dark:bg-white dark:text-primary text-white text-sm font-bold shadow-md hover:opacity-90 transition-opacity"
+            >
+              <span className="material-symbols-outlined text-[18px]">play_arrow</span>
+              <span>Start Try Out</span>
+            </button>
+
+            <div className="flex items-center gap-3 p-2 rounded-lg border border-[#dbdfe6] dark:border-[#2d3748]" role="img" aria-label="User profile: Alex Johnson, Standard Member">
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-xs" aria-hidden="true">
+                AJ
+              </div>
+              <div className="overflow-hidden flex-1">
+                <p className="text-xs font-bold truncate dark:text-white">Alex Johnson</p>
+                <p className="text-[10px] text-[#616f89]">Standard Member</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      );
+    }
+
+    // Dashboard Component
+    function Dashboard({ setCurrentPage, darkMode, setDarkMode }) {
+      return (
+        <main className="flex-1 flex flex-col overflow-y-auto">
+          <header className="flex items-center justify-between border-b border-[#f0f2f4] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] px-8 py-4 sticky top-0 z-10">
+            <h2 className="text-lg font-bold tracking-tight dark:text-white">Student Dashboard</h2>
+            <div className="flex items-center gap-4">
+              <button 
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748] text-[#111318] dark:text-white"
+                aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+              >
+                <span className="material-symbols-outlined text-[20px]">
+                  {darkMode ? 'light_mode' : 'dark_mode'}
+                </span>
+              </button>
+            </div>
+          </header>
+
+          <div className="p-8 flex flex-col gap-8 max-w-[1200px] mx-auto w-full">
+            <section className="w-full fade-in">
+              <div className="bg-accent bg-[linear-gradient(135deg,_#135bec_0%,_#1e3a8a_100%)] rounded-2xl p-8 flex justify-between items-center text-white shadow-xl relative overflow-hidden">
+                <div className="flex flex-col gap-6 relative z-10">
+                  <div className="flex flex-col gap-3">
+                    <h3 className="text-3xl font-bold max-w-md leading-tight">Halo, Alex! Siap mengalahkan skor tertinggimu hari ini?</h3>
+                    <div className="bg-black/20 backdrop-blur-md rounded-full px-4 py-1.5 text-xs inline-block w-fit text-white/90">
+                      65 hari tersisa menuju ujian SNBT utama.
+                    </div>
+                  </div>
+                  <p className="text-white/80 max-w-lg">Konsistensi adalah kunci untuk menguasai bagian Literasi dan Logika. Streak kamu saat ini adalah 5 hari!</p>
+                  <div className="flex gap-4">
+                    <button 
+                      onClick={() => setCurrentPage('tryout')}
+                      className="px-6 h-11 bg-white text-accent rounded-lg font-bold text-sm hover:bg-opacity-90 transition-all"
+                    >
+                      Lanjutkan Sesi Terakhir
+                    </button>
+                    <button className="px-6 h-11 border border-white/40 text-white rounded-lg font-bold text-sm hover:bg-white/10 transition-all">
+                      Lihat Target
+                    </button>
+                  </div>
+                </div>
+                <div className="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+              </div>
+            </section>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <section className="lg:col-span-2">
+                <div className="bg-white dark:bg-[#1a202c] border border-[#dbdfe6] dark:border-[#2d3748] rounded-2xl p-6 shadow-sm">
+                  <div className="flex justify-between items-start mb-6">
+                    <div>
+                      <h4 className="text-lg font-bold dark:text-white">Tren Skor Try Out</h4>
+                      <p className="text-sm text-[#616f89]">Visualisasi performa selama 5 sesi terakhir</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-2xl font-bold text-primary dark:text-white">685 <span className="text-sm font-normal text-[#616f89]">rata-rata</span></p>
+                      <p className="text-xs text-green-500 font-medium">+12% vs bulan lalu</p>
+                    </div>
+                  </div>
+                  <div className="h-[220px] w-full">
+                    <svg fill="none" height="180" preserveAspectRatio="none" viewBox="0 0 478 150" width="100%">
+                      <path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25V149H0V109Z" fill="url(#chart_gradient)"/>
+                      <path d="M0 109C18.1538 109 18.1538 21 36.3077 21C54.4615 21 54.4615 41 72.6154 41C90.7692 41 90.7692 93 108.923 93C127.077 93 127.077 33 145.231 33C163.385 33 163.385 101 181.538 101C199.692 101 199.692 61 217.846 61C236 61 236 45 254.154 45C272.308 45 272.308 121 290.462 121C308.615 121 308.615 149 326.769 149C344.923 149 344.923 1 363.077 1C381.231 1 381.231 81 399.385 81C417.538 81 417.538 129 435.692 129C453.846 129 453.846 25 472 25" stroke="#135bec" strokeLinecap="round" strokeWidth="3"/>
+                      <defs>
+                        <linearGradient gradientUnits="userSpaceOnUse" id="chart_gradient" x1="236" x2="236" y1="1" y2="149">
+                          <stop stopColor="#135bec" stopOpacity="0.2"/>
+                          <stop offset="1" stopColor="#135bec" stopOpacity="0"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </section>
+
+              <section>
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-lg font-bold dark:text-white">Ujian Mendatang</h4>
+                  </div>
+                  <div className="bg-white dark:bg-[#1a202c] border border-[#dbdfe6] dark:border-[#2d3748] rounded-xl p-4 shadow-sm">
+                    <div className="flex justify-between items-start mb-3">
+                      <div className="p-2 bg-[#f0f2f4] dark:bg-accent/20 rounded-lg text-primary dark:text-white">
+                        <span className="material-symbols-outlined text-[20px]">psychology</span>
+                      </div>
+                      <span className="px-2 py-1 bg-black dark:bg-white dark:text-black text-white text-[10px] font-bold rounded">LIVE</span>
+                    </div>
+                    <h5 className="text-sm font-bold dark:text-white mb-1">TPS - Penalaran Umum</h5>
+                    <p className="text-xs text-[#616f89] mb-3">Berakhir dalam 02h 14j 22m</p>
+                    <div className="w-full h-1 bg-[#f0f2f4] dark:bg-[#2d3748] rounded-full overflow-hidden">
+                      <div className="bg-black dark:bg-white h-full progress-bar" style={{ width: '45%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      );
+    }
+
+    // Try Out Catalog (simplified for demo)
+    function TryOutCatalog({ handleSelectTryOut, darkMode, setDarkMode }) {
+      const tryOutPackages = [
+        { id: 1, title: 'Try Out #1', gradient: 'linear-gradient(135deg, #135bec 0%, #4a90e2 100%)' },
+        { id: 2, title: 'Try Out #2', gradient: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)' },
+        { id: 3, title: 'Try Out #3', gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' },
+      ];
+
+      return (
+        <div className="min-h-screen bg-background-light dark:bg-background-dark">
+          <header className="border-b border-[#f0f2f4] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] px-8 py-4 sticky top-0 z-10">
+            <div className="flex justify-between items-center">
+              <h2 className="text-lg font-bold dark:text-white">Katalog Try Out</h2>
+              <button 
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748]"
+                aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+              >
+                <span className="material-symbols-outlined text-[20px] dark:text-white">
+                  {darkMode ? 'light_mode' : 'dark_mode'}
+                </span>
+              </button>
+            </div>
+          </header>
+
+          <div className="p-8 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {tryOutPackages.map((pkg) => (
+                <div key={pkg.id} className="bg-white dark:bg-[#1a202c] rounded-xl overflow-hidden shadow-sm border border-[#dbdfe6] dark:border-[#2d3748] hover:border-primary dark:hover:border-primary transition-all">
+                  <div className="h-32" style={{ backgroundImage: pkg.gradient }}></div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold dark:text-white mb-4">{pkg.title}</h3>
+                    <button
+                      onClick={() => handleSelectTryOut(pkg.id)}
+                      className="w-full bg-primary text-white py-2 rounded-lg font-bold hover:opacity-90 transition-opacity"
+                    >
+                      Kerjakan
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Token Verification Component
+    function TokenVerification({ selectedTryOut, handleTokenVerification, setCurrentPage, darkMode, setDarkMode }) {
+      const [token, setToken] = useState('');
+      const [isReady, setIsReady] = useState(false);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (token && isReady) {
+          handleTokenVerification();
+        }
+      };
+
+      return (
+        <div className="min-h-screen bg-background-light dark:bg-background-dark flex items-center justify-center p-4 relative">
+          <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+            <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-blue-100/50 dark:bg-blue-900/20 blur-[100px]"></div>
+            <div className="absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] rounded-full bg-indigo-100/50 dark:bg-indigo-900/20 blur-[100px]"></div>
+          </div>
+
+          <div className="w-full max-w-md fade-in">
+            <div className="glass-card shadow-2xl rounded-2xl p-8 relative overflow-hidden border border-white/30 dark:border-white/10">
+              <button 
+                onClick={() => setDarkMode(!darkMode)}
+                className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-primary transition-colors"
+                aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+              >
+                <span className="material-symbols-outlined">
+                  {darkMode ? 'light_mode' : 'dark_mode'}
+                </span>
+              </button>
+
+              <div className="flex flex-col items-center text-center mb-8">
+                <div className="w-20 h-20 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center mb-6">
+                  <span className="material-symbols-outlined text-primary text-4xl">vpn_key</span>
+                </div>
+                <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Verifikasi Akses</h1>
+                <p className="text-slate-500 dark:text-slate-400 font-medium">Try Out SNBT 2026 #{selectedTryOut}</p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+                    Masukkan Token Akses
+                  </label>
+                  <div className="relative">
+                    <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">password</span>
+                  <input
+                      type="text"
+                      value={token}
+                      onChange={(e) => setToken(e.target.value)}
+                      placeholder="Contoh: SNBT2026-XXXXX"
+                      className="w-full pl-12 pr-4 py-3.5 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary transition-all uppercase tracking-wider font-semibold"
+                      required
+                      aria-label="Token akses"
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-blue-50/50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-900/30 p-5">
+                  <label className="flex items-start gap-4 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={isReady}
+                      onChange={(e) => setIsReady(e.target.checked)}
+                      className="mt-0.5 h-5 w-5 rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary"
+                    />
+                    <div>
+                      <p className="font-bold text-slate-800 dark:text-blue-100 text-sm mb-1">Saya sudah siap</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-300">
+                        Saya telah membaca peraturan ujian dan siap untuk memulai Try Out ini.
+                      </p>
+                    </div>
+                  </label>
+                </div>
+
+                <div className="space-y-3">
+                  <button
+                    type="submit"
+                    disabled={!token || !isReady}
+                    className="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <span>Mulai Try Out</span>
+                    <span className="material-symbols-outlined">play_arrow</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage('tryout')}
+                    className="w-full py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  >
+                    <span className="material-symbols-outlined">arrow_back</span>
+                    Kembali ke Katalog
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Subtest Selection Component
+    function SubtestSelection({ setCurrentPage, handleStartSubtest, darkMode, setDarkMode }) {
+      const subtests = [
+        { id: 1, name: 'Penalaran Umum', questions: 30, time: 20, status: 'completed', icon: 'psychology' },
+        { id: 2, name: 'PPU (Pengetahuan & Pemahaman Umum)', questions: 20, time: 15, status: 'available', icon: 'menu_book' },
+        { id: 3, name: 'Memahami Bacaan & Menulis', questions: 20, time: 20, status: 'locked', icon: 'edit_note' },
+        { id: 4, name: 'Pengetahuan Kuantitatif', questions: 15, time: 20, status: 'locked', icon: 'functions' },
+      ];
+
+      return (
+        <div className="min-h-screen bg-background-light dark:bg-background-dark">
+          <nav className="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center h-16">
+                <button 
+                  onClick={() => setCurrentPage('tryout')}
+                  className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors"
+                >
+                  <span className="material-symbols-outlined">chevron_left</span>
+                  <span className="text-sm font-medium">Kembali ke Katalog</span>
+                </button>
+                <button 
+                  onClick={() => setDarkMode(!darkMode)}
+                  className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+                >
+                  <span className="material-symbols-outlined text-slate-500 dark:text-slate-400">
+                    {darkMode ? 'light_mode' : 'dark_mode'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </nav>
+
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <header className="mb-10">
+              <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Pilihan Subtes</h1>
+              <p className="text-slate-500 dark:text-slate-400">Persiapkan diri untuk ujian. Berikut adalah daftar subtes yang tersedia untuk sesi Try Out kali ini.</p>
+            </header>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-8 space-y-4">
+                {subtests.map((subtest) => (
+                  <div
+                    key={subtest.id}
+                    className={`p-5 rounded-2xl flex items-center justify-between transition-all ${
+                      subtest.status === 'completed'
+                        ? 'bg-green-50/50 dark:bg-green-900/10 border border-green-200 dark:border-green-800/30'
+                        : subtest.status === 'available'
+                        ? 'active-glow bg-white dark:bg-slate-900 border-2 border-primary'
+                        : 'bg-slate-50/50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 opacity-75'
+                    }`}
+                  >
+                    <div className="flex items-center gap-5">
+                      <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${
+                        subtest.status === 'completed' ? 'bg-green-100 dark:bg-green-800/40 text-green-600 dark:text-green-400' :
+                        subtest.status === 'available' ? 'bg-primary/10 dark:bg-primary/20 text-primary' :
+                        'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                      }`}>
+                        <span className="material-symbols-outlined text-3xl">{subtest.icon}</span>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className={`text-lg font-bold ${
+                            subtest.status === 'locked' ? 'text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-200'
+                          }`}>
+                            {subtest.name}
+                          </h3>
+                          {subtest.status === 'available' && (
+                            <span className="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">
+                              Sedang Aktif
+                            </span>
+                          )}
+                        </div>
+                        <div className={`flex items-center gap-4 mt-1 text-sm ${
+                          subtest.status === 'locked' ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'
+                        }`}>
+                          <span className="flex items-center gap-1">
+                            <span className="material-symbols-outlined text-base">description</span>
+                            {subtest.questions} Soal
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <span className="material-symbols-outlined text-base">timer</span>
+                            {subtest.time} Menit
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {subtest.status === 'completed' && (
+                      <div className="flex items-center gap-4">
+                        <span className="flex items-center gap-1 text-green-600 dark:text-green-400 font-semibold text-sm">
+                          <span className="material-symbols-outlined text-base">check_circle</span>
+                          Selesai
+                        </span>
+                        <button className="px-5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                          Tinjau Hasil
+                        </button>
+                      </div>
+                    )}
+
+                    {subtest.status === 'available' && (
+                      <button 
+                        onClick={handleStartSubtest}
+                        className="px-6 py-2.5 bg-primary text-white text-sm font-bold rounded-xl hover:bg-blue-700 transition-all flex items-center gap-2"
+                      >
+                        Mulai Tes
+                        <span className="material-symbols-outlined text-lg">play_arrow</span>
+                      </button>
+                    )}
+
+                    {subtest.status === 'locked' && (
+                      <div className="flex items-center gap-2 text-slate-400">
+                        <span className="material-symbols-outlined text-lg">lock</span>
+                        <span className="text-sm font-semibold">Terkunci</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="lg:col-span-4 space-y-6">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-end">
+                      <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Progres Keseluruhan</span>
+                      <span className="text-lg font-bold text-primary">25%</span>
+                    </div>
+                    <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                      <div className="bg-primary h-full rounded-full progress-bar" style={{ width: '25%' }}></div>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">1 dari 4 subtes telah diselesaikan</p>
+                  </div>
+                </div>
+
+                <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800/30 p-6 rounded-2xl">
+                  <h4 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 mb-4">
+                    <span className="material-symbols-outlined text-primary">gavel</span>
+                    Peraturan Ujian
+                  </h4>
+                  <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      Koneksi internet stabil sangat diperlukan
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      Batas waktu tetap berjalan
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-primary">•</span>
+                      Ujian tidak dapat dijeda setelah dimulai
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // History Component
+    function History({ darkMode, setDarkMode }) {
+      const historyData = [
+        { name: 'Try Out SNBT #12', date: '24 Okt 2023', score: 745, percentile: 'Ke-92', trend: '+12%' },
+        { name: 'Try Out SNBT #11', date: '17 Okt 2023', score: 665, percentile: 'Ke-85', trend: '-5%' },
+        { name: 'Try Out SNBT #10', date: '10 Okt 2023', score: 700, percentile: 'Ke-88', trend: '+8%' },
+      ];
+
+      return (
+        <div className="min-h-screen bg-background-light dark:bg-background-dark">
+          <header className="border-b border-[#f0f2f4] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] px-8 py-4 sticky top-0 z-10">
+            <div className="flex justify-between items-center">
+              <h2 className="text-lg font-bold dark:text-white">Riwayat Try Out</h2>
+              <button 
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748]"
+                aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+              >
+                <span className="material-symbols-outlined text-[20px] dark:text-white">
+                  {darkMode ? 'light_mode' : 'dark_mode'}
+                </span>
+              </button>
+            </div>
+          </header>
+
+          <div className="p-8 max-w-6xl mx-auto">
+            <div className="bg-white dark:bg-[#1a202c] border border-[#dbdfe6] dark:border-[#2d3748] rounded-2xl overflow-hidden shadow-sm">
+              <table className="w-full">
+                <thead className="bg-[#f0f2f4] dark:bg-[#2d3748] border-b border-[#dbdfe6] dark:border-[#2d3748]">
+                  <tr>
+                    <th className="px-6 py-4 text-left text-sm font-bold dark:text-white">Nama Tes</th>
+                    <th className="px-6 py-4 text-left text-sm font-bold dark:text-white">Tanggal</th>
+                    <th className="px-6 py-4 text-left text-sm font-bold dark:text-white">Skor</th>
+                    <th className="px-6 py-4 text-left text-sm font-bold dark:text-white">Persentil</th>
+                    <th className="px-6 py-4 text-left text-sm font-bold dark:text-white">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#dbdfe6] dark:divide-[#2d3748]">
+                  {historyData.map((test, index) => (
+                    <tr key={index} className="hover:bg-[#f0f2f4] dark:hover:bg-[#2d3748] transition-colors">
+                      <td className="px-6 py-4">
+                        <div className="font-bold dark:text-white">{test.name}</div>
+                      </td>
+                      <td className="px-6 py-4 text-[#616f89]">{test.date}</td>
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold dark:text-white">{test.score}</span>
+                          <span className={`text-sm ${test.trend.startsWith('+') ? 'text-green-500' : 'text-red-500'}`}>
+                            {test.trend}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-bold">
+                          {test.percentile}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        <button className="text-primary hover:underline font-bold">
+                          Lihat Detail →
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Major Navigator Component
+    function MajorNavigator({ darkMode, setDarkMode }) {
+      const [selectedTab, setSelectedTab] = useState(1);
+
+      return (
+        <div className="min-h-screen bg-background-light dark:bg-background-dark">
+          <header className="border-b border-[#f0f2f4] dark:border-[#2d3748] bg-white dark:bg-[#1a202c] px-8 py-4 sticky top-0 z-10">
+            <div className="flex justify-between items-center">
+              <h2 className="text-lg font-bold dark:text-white">Navigasi Jurusan</h2>
+              <button 
+                onClick={() => setDarkMode(!darkMode)}
+                className="p-2 rounded-lg bg-[#f0f2f4] dark:bg-[#2d3748]"
+                aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+              >
+                <span className="material-symbols-outlined text-[20px] dark:text-white">
+                  {darkMode ? 'light_mode' : 'dark_mode'}
+                </span>
+              </button>
+            </div>
+          </header>
+
+          <div className="p-8 max-w-5xl mx-auto">
+            <div className="flex gap-2 mb-8">
+                  <button 
+                    onClick={() => setSelectedTab(1)}
+                    className={`px-6 py-3 rounded-lg font-bold transition-all focus:outline-none focus:ring-2 focus:ring-primary ${
+                      selectedTab === 1
+                        ? 'bg-primary text-white'
+                        : 'bg-[#f0f2f4] dark:bg-[#2d3748] text-[#616f89] hover:bg-[#e0e2e4] dark:hover:bg-[#3d4858]'
+                    }`}
+                    aria-pressed={selectedTab === 1}
+                  >
+                    Pilihan 1
+                  </button>
+                  <button 
+                    onClick={() => setSelectedTab(2)}
+                    className={`px-6 py-3 rounded-lg font-bold transition-all focus:outline-none focus:ring-2 focus:ring-primary ${
+                      selectedTab === 2
+                        ? 'bg-primary text-white'
+                        : 'bg-[#f0f2f4] dark:bg-[#2d3748] text-[#616f89] hover:bg-[#e0e2e4] dark:hover:bg-[#3d4858]'
+                    }`}
+                    aria-pressed={selectedTab === 2}
+                  >
+                    Pilihan 2
+                  </button>
+            </div>
+
+            <div className="bg-white dark:bg-[#1a202c] border border-[#dbdfe6] dark:border-[#2d3748] rounded-2xl p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-primary font-bold text-xl">
+                  {selectedTab}
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold dark:text-white">Pilihan {selectedTab}</h2>
+                  <span className="text-sm text-primary font-medium">Sarjana</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6 mb-8">
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Perguruan Tinggi</label>
+                  <select className="w-full px-4 py-3 bg-[#f0f2f4] dark:bg-[#2d3748] border border-[#dbdfe6] dark:border-[#2d3748] rounded-lg dark:text-white">
+                    <option>UNIVERSITAS INDONESIA</option>
+                    <option>INSTITUT TEKNOLOGI BANDUNG</option>
+                    <option>UNIVERSITAS GADJAH MADA</option>
+                    <option>UNIVERSITAS LAMBUNG MANGKURAT</option>
+                    <option>UNIVERSITAS TERBUKA</option>
+                    <option>UNIVERSITAS  </option>
+                    <option>UNIVERSITAS GADJAH MADA</option>
+                    <option>UNIVERSITAS GADJAH MADA</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Program Studi</label>
+                  <select className="w-full px-4 py-3 bg-[#f0f2f4] dark:bg-[#2d3748] border border-[#dbdfe6] dark:border-[#2d3748] rounded-lg dark:text-white">
+                    <option>S1 - FARMASI</option>
+                    <option>S1 - KEDOKTERAN</option>
+                    <option>S1 - TEKNIK INFORMATIKA</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-6">
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-6 text-center">
+                  <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">Daya Tampung</div>
+                  <div className="text-3xl font-bold dark:text-white">54</div>
+                </div>
+                <div className="bg-orange-50 dark:bg-orange-900/20 rounded-xl p-6 text-center">
+                  <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">Peminat 2023</div>
+                  <div className="text-3xl font-bold dark:text-white">1,070</div>
+                </div>
+                <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-6 text-center">
+                  <div className="text-sm text-slate-600 dark:text-slate-400 mb-1">Keketatan</div>
+                  <div className="text-3xl font-bold dark:text-white">5.05%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Placeholder components
+    function ExamInterface({ setCurrentPage }) {
+      const [questions, setQuestions] = useState([]);
+      const [currentIndex, setCurrentIndex] = useState(0);
+      const [userAnswers, setUserAnswers] = useState({});
+      const [loading, setLoading] = useState(true);
+      const [error, setError] = useState(null);
+
+      // Mengambil soal dari Supabase atau dummy data
+      useEffect(() => {
+        async function loadQuestions() {
+          try {
+            if (!_supabase) {
+              // Gunakan dummy data jika Supabase tidak tersedia
+              setQuestions(examData.questions);
+              setLoading(false);
+              return;
+            }
+
+            const { data, error: fetchError } = await _supabase
+              .from('questions')
+              .select('*')
+              .order('id', { ascending: true });
+            
+            if (fetchError) {
+              console.warn('Fetch dari Supabase gagal, menggunakan dummy data:', fetchError);
+              setQuestions(examData.questions);
+              setLoading(false);
+              return;
+            }
+
+            if (data && data.length > 0) {
+              setQuestions(data);
+            } else {
+              // Fallback ke dummy data jika database kosong
+              console.warn('Database kosong, menggunakan dummy data');
+              setQuestions(examData.questions);
+            }
+            setLoading(false);
+          } catch (err) {
+            console.error('Error loading questions:', err);
+            // Fallback ke dummy data
+            setQuestions(examData.questions);
+            setLoading(false);
+          }
+        }
+        loadQuestions();
+      }, []);
+
+      if (loading) {
+        return (
+          <div className="h-screen flex items-center justify-center bg-background-light dark:bg-background-dark">
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/20 mb-4 animate-spin">
+                <div className="w-8 h-8 rounded-full border-4 border-primary/30 border-t-primary"></div>
+              </div>
+              <p className="text-lg font-bold dark:text-white">Menyiapkan Soal...</p>
+            </div>
+          </div>
+        );
+      }
+
+      if (!questions || questions.length === 0) {
+        return (
+          <div className="h-screen flex items-center justify-center bg-background-light dark:bg-background-dark">
+            <div className="text-center max-w-md">
+              <div className="w-16 h-16 mx-auto mb-4 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
+                <span className="material-symbols-outlined text-3xl text-red-600 dark:text-red-400">error</span>
+              </div>
+              <h2 className="text-xl font-bold dark:text-white mb-2">Terjadi Kesalahan</h2>
+              <p className="text-slate-600 dark:text-slate-400 mb-6">Belum ada soal tersedia.</p>
+              <button 
+                onClick={() => setCurrentPage('dashboard')}
+                className="px-6 py-2 bg-primary text-white rounded-lg font-bold hover:opacity-90"
+              >
+                Kembali ke Dashboard
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      const currentQ = questions[currentIndex];
+      const hasOptions = currentQ?.options && Array.isArray(currentQ.options) && currentQ.options.length > 0;
+
+      return (
+        <div className="flex flex-col h-screen bg-white dark:bg-background-dark overflow-hidden">
+          {/* Header dengan Timer */}
+          <div className="sticky top-0 z-20 bg-white dark:bg-gray-900 border-b dark:border-gray-800 p-4">
+            <div className="max-w-3xl mx-auto flex justify-between items-center">
+              <button 
+                onClick={() => {
+                  if (confirm('Apakah Anda yakin ingin keluar? Progress akan hilang.')) {
+                    setCurrentPage('dashboard');
+                  }
+                }}
+                className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors font-medium"
+              >
+                <span className="material-symbols-outlined">close</span>
+                Keluar
+              </button>
+              <div className="text-center">
+                <p className="text-sm text-slate-600 dark:text-slate-400">Soal {currentIndex + 1} dari {questions.length}</p>
+              </div>
+              <div className="w-20"></div>
+            </div>
+          </div>
+
+          {/* Area Tampilan Soal */}
+          <div className="flex-1 overflow-y-auto p-8">
+            <div className="max-w-3xl mx-auto">
+              <div className="mb-6">
+                <span className="text-primary font-bold uppercase tracking-widest text-xs">Pertanyaan {currentIndex + 1} dari {questions.length}</span>
+                <h2 className="text-2xl font-bold mt-2 dark:text-white leading-relaxed">{currentQ?.text || 'Soal tidak tersedia'}</h2>
+              </div>
+
+              <div className="space-y-3">
+                {hasOptions ? (
+                  currentQ.options.map((option, idx) => (
+                    <button 
+                      key={idx}
+                      onClick={() => setUserAnswers({ ...userAnswers, [currentQ.id]: idx })}
+                      className={`w-full flex items-start gap-4 p-4 rounded-xl border-2 transition-all text-left ${
+                        userAnswers[currentQ.id] === idx 
+                        ? 'border-primary bg-primary/5 dark:text-white' 
+                        : 'border-gray-100 dark:border-gray-800 dark:text-gray-400 hover:border-primary/50'
+                      }`}
+                    >
+                      <div className={`size-6 flex items-center justify-center rounded-full border-2 text-xs font-bold flex-shrink-0 mt-0.5 ${userAnswers[currentQ.id] === idx ? 'bg-primary border-primary text-white' : 'border-gray-300 dark:border-gray-600'}`}>
+                        {String.fromCharCode(65 + idx)}
+                      </div>
+                      <span className="font-medium">{option}</span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
+                    <p className="text-sm text-yellow-700 dark:text-yellow-300">❌ Format pilihan jawaban tidak sesuai atau kosong. Pastikan field 'options' adalah array dengan data yang valid.</p>
+                  </div>
+                )}
+              </div>
+
+              {currentQ?.solution && (
+                <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                  <h4 className="font-bold text-blue-900 dark:text-blue-100 mb-2">💡 Penjelasan Solusi</h4>
+                  <ul className="text-sm text-blue-800 dark:text-blue-200 space-y-1">
+                    {currentQ.solution.steps?.map((step, idx) => (
+                      <li key={idx} className="flex gap-2">
+                        <span>•</span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {currentQ.solution.tip && (
+                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-2 italic">💬 {currentQ.solution.tip}</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Navigasi Bawah */}
+          <footer className="p-4 border-t dark:border-gray-800 flex justify-between items-center bg-gray-50 dark:bg-gray-900">
+            <button 
+              disabled={currentIndex === 0}
+              onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
+              className="px-6 py-2 rounded-lg font-bold bg-white border dark:bg-gray-800 dark:text-white dark:border-gray-700 disabled:opacity-30 hover:bg-gray-50 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm">chevron_left</span>
+                Kembali
+              </span>
+            </button>
+            
+            <div className="flex gap-2">
+              {currentIndex === questions.length - 1 ? (
+                <button 
+                  onClick={() => {
+                    if (confirm('Anda yakin ingin mengumpulkan jawaban? Tidak dapat mengubah setelah ini.')) {
+                      setTimeout(() => setCurrentPage('analysis'), 300);
+                    }
+                  }} 
+                  className="px-8 py-2 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors"
+                  aria-label="Finish exam and submit answers"
+                >
+                  <span>Selesai & Kumpulkan</span>
+                  <span className="material-symbols-outlined text-sm">check</span>
+                </button>
+              ) : (
+                <button 
+                  onClick={() => {
+                    if (currentIndex < questions.length - 1) {
+                      setCurrentIndex(prev => Math.min(questions.length - 1, prev + 1));
+                    }
+                  }} 
+                  className="px-8 py-2 bg-primary text-white rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors"
+                  disabled={currentIndex >= questions.length - 1}
+                  aria-label="Next question"
+                >
+                  <span>Lanjut</span>
+                  <span className="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+              )}
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    function Analysis({ setCurrentPage }) {
+      return (
+        <div className="flex items-center justify-center h-screen bg-background-light dark:bg-background-dark">
+          <div className="text-center max-w-md">
+            <div className="w-16 h-16 mx-auto mb-6 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+              <span className="material-symbols-outlined text-4xl text-green-600 dark:text-green-400">check_circle</span>
+            </div>
+            <h2 className="text-3xl font-bold dark:text-white mb-2">Ujian Selesai!</h2>
+            <p className="text-slate-600 dark:text-slate-400 mb-8">Jawaban Anda telah dikumpulkan. Analisis hasil akan segera tersedia.</p>
+            <button 
+              onClick={() => setCurrentPage('dashboard')}
+              className="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:opacity-90 transition-opacity"
+            >
+              Kembali ke Dashboard
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // Render App dengan error boundary
+    try {
+      ReactDOM.render(<App />, document.getElementById('root'));
+    } catch (err) {
+      console.error('Fatal error rendering app:', err);
+      document.getElementById('root').innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: center; height: 100vh; background: #f5f6f8; flex-direction: column; gap: 20px; font-family: Lexend, sans-serif;">
+          <h1 style="color: #333; margin: 0;">❌ Terjadi Kesalahan Fatal</h1>
+          <p style="color: #666; margin: 0;">Silakan refresh halaman atau hubungi support.</p>
+          <button onclick="location.reload()" style="padding: 10px 20px; background: #607AFB; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+            Refresh Halaman
+          </button>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
