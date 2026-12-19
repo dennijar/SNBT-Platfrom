@@ -1,0 +1,154 @@
+{
+  "tryout": {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "title": "Try Out Latihan #1",
+    "description": "Sembilan soal original untuk development, lengkap dengan kunci dan pembahasan. Bukan soal resmi SNBT.",
+    "isPublished": true
+  },
+  "accessToken": {
+    "id": "40000000-0000-4000-8000-000000000001",
+    "token": "SNBT-SEED-2026",
+    "expiresAt": "2027-12-31T23:59:59.000Z",
+    "maxUses": 100
+  },
+  "subtests": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "name": "Penalaran Umum",
+      "durationSeconds": 600,
+      "position": 1
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "name": "Pengetahuan Kuantitatif",
+      "durationSeconds": 600,
+      "position": 2
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "name": "Literasi Bahasa Indonesia",
+      "durationSeconds": 600,
+      "position": 3
+    }
+  ],
+  "questions": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "subtestId": "20000000-0000-4000-8000-000000000001",
+      "prompt": "Semua anggota klub A suka membaca. Rina adalah anggota klub A. Kesimpulan yang pasti benar adalah ...",
+      "options": ["Rina suka membaca", "Rina pasti anggota klub lain", "Semua pembaca adalah anggota klub A", "Rina tidak suka membaca"],
+      "correctOption": 0,
+      "difficulty": "Mudah",
+      "solutionSteps": ["Premis pertama berlaku untuk seluruh anggota klub A.", "Rina termasuk anggota klub A, sehingga sifat suka membaca juga berlaku untuk Rina."],
+      "tip": "Pada argumen deduktif, kesimpulan berlaku pasti jika premisnya benar.",
+      "position": 1,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "subtestId": "20000000-0000-4000-8000-000000000001",
+      "prompt": "Manakah argumen yang tidak valid?",
+      "options": [
+        "Semua B adalah C. D adalah B. Jadi, D adalah C.",
+        "Jika hujan, jalanan basah. Jalanan basah. Jadi, pasti hujan.",
+        "Tidak ada X yang Y. Z adalah X. Jadi, Z bukan Y.",
+        "Semua P adalah Q. R adalah P. Jadi, R adalah Q."
+      ],
+      "correctOption": 1,
+      "difficulty": "Sedang",
+      "solutionSteps": ["Jalanan dapat basah karena penyiraman atau sebab lain, bukan hanya hujan.", "Menyimpulkan penyebab dari akibatnya merupakan kekeliruan affirming the consequent."],
+      "tip": "Akibat yang sama dapat memiliki lebih dari satu penyebab.",
+      "position": 2,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000003",
+      "subtestId": "20000000-0000-4000-8000-000000000001",
+      "prompt": "Jika suatu bilangan habis dibagi 6, bilangan itu habis dibagi 3. Bilangan 12 habis dibagi 6. Kesimpulan yang sah adalah ...",
+      "options": ["12 tidak habis dibagi 3", "12 habis dibagi 6 dan 9", "12 habis dibagi 3", "Semua bilangan yang habis dibagi 3 pasti habis dibagi 6"],
+      "correctOption": 2,
+      "difficulty": "Mudah",
+      "solutionSteps": ["12 memenuhi syarat pada premis pertama karena habis dibagi 6.", "Pada premis pertama, kondisi habis dibagi 6 mengakibatkan habis dibagi 3.", "Secara langsung, 12 = 3 × 4 sehingga kesimpulan tersebut benar."],
+      "tip": "Jangan membalik arah implikasi tanpa bukti tambahan.",
+      "position": 3,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000004",
+      "subtestId": "20000000-0000-4000-8000-000000000002",
+      "prompt": "Sebuah tabung memiliki jari-jari 7 m dan tinggi 2 m. Berapa volume air jika tabung diisi 3/4 dari kapasitasnya? Gunakan π = 22/7.",
+      "options": ["115,5 m³", "308 m³", "231 m³", "154 m³", "462 m³"],
+      "correctOption": 2,
+      "difficulty": "Sedang",
+      "solutionSteps": ["Volume penuh = πr²t = (22/7) × 7² × 2 = 308 m³.", "Volume air = 3/4 × 308 = 231 m³."],
+      "tip": "Hitung kapasitas penuh terlebih dahulu, lalu kalikan dengan bagian yang diisi.",
+      "position": 1,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000005",
+      "subtestId": "20000000-0000-4000-8000-000000000002",
+      "prompt": "Harga sebuah buku adalah Rp80.000,00. Jika buku tersebut didiskon 25%, harga setelah diskon adalah ...",
+      "options": ["Rp20.000,00", "Rp55.000,00", "Rp60.000,00", "Rp65.000,00", "Rp75.000,00"],
+      "correctOption": 2,
+      "difficulty": "Mudah",
+      "solutionSteps": ["Besar diskon = 25% × Rp80.000,00 = Rp20.000,00.", "Harga akhir = Rp80.000,00 − Rp20.000,00 = Rp60.000,00."],
+      "tip": "Harga setelah diskon 25% sama dengan 75% harga awal.",
+      "position": 2,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000006",
+      "subtestId": "20000000-0000-4000-8000-000000000002",
+      "prompt": "Rata-rata empat bilangan adalah 15. Tiga di antaranya adalah 12, 15, dan 18. Bilangan keempatnya adalah ...",
+      "options": ["12", "15", "18", "20"],
+      "correctOption": 1,
+      "difficulty": "Mudah",
+      "solutionSteps": ["Jumlah keempat bilangan = 4 × 15 = 60.", "Jumlah tiga bilangan yang diketahui = 12 + 15 + 18 = 45.", "Bilangan keempat = 60 − 45 = 15."],
+      "tip": "Ubah rata-rata menjadi jumlah total sebelum mencari data yang hilang.",
+      "position": 3,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000007",
+      "subtestId": "20000000-0000-4000-8000-000000000003",
+      "prompt": "Perpustakaan sekolah tidak hanya menyediakan buku pelajaran. Tempat ini juga menjadi ruang diskusi, pencarian referensi, dan kegiatan literasi. Dengan demikian, perpustakaan berperan sebagai pusat belajar yang mendukung berbagai kebutuhan siswa. Gagasan utama paragraf tersebut adalah ...",
+      "options": [
+        "Perpustakaan berperan sebagai pusat belajar untuk berbagai kebutuhan siswa",
+        "Buku pelajaran adalah satu-satunya koleksi perpustakaan",
+        "Diskusi siswa harus selalu dilakukan di perpustakaan",
+        "Kegiatan literasi hanya bermanfaat bagi sebagian siswa"
+      ],
+      "correctOption": 0,
+      "difficulty": "Mudah",
+      "solutionSteps": ["Kalimat pertama menyebutkan fungsi perpustakaan yang beragam.", "Kalimat terakhir merangkum peran tersebut sebagai pusat belajar bagi berbagai kebutuhan siswa."],
+      "tip": "Gagasan utama mencakup seluruh paragraf, bukan hanya satu rincian.",
+      "position": 1,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000008",
+      "subtestId": "20000000-0000-4000-8000-000000000003",
+      "prompt": "Pilih kata penghubung yang tepat: “Kita harus menjaga kebersihan lingkungan. ____, sampah yang menumpuk dapat menimbulkan penyakit.”",
+      "options": ["Sebaliknya", "Dengan demikian", "Selain itu", "Contohnya"],
+      "correctOption": 0,
+      "difficulty": "Sedang",
+      "solutionSteps": ["Kalimat pertama berisi ajakan menjaga kebersihan.", "Kalimat kedua menyajikan kondisi berlawanan ketika sampah menumpuk.", "Kata ‘Sebaliknya’ menandai pertentangan antara kedua kondisi tersebut."],
+      "tip": "Tentukan hubungan makna antar-kalimat sebelum memilih konjungsi.",
+      "position": 2,
+      "isActive": true
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000009",
+      "subtestId": "20000000-0000-4000-8000-000000000003",
+      "prompt": "Dalam kalimat “Ilmu yang dipelajari dengan sungguh-sungguh akan meresap dalam pikiran”, kata ‘meresap’ bermakna ...",
+      "options": ["masuk dan dipahami secara mendalam", "hilang tanpa bekas", "berpindah ke tempat lain", "dicetak menjadi buku"],
+      "correctOption": 0,
+      "difficulty": "Mudah",
+      "solutionSteps": ["Kata ‘meresap’ digunakan secara kiasan untuk ilmu.", "Konteks ‘dipelajari dengan sungguh-sungguh’ menunjukkan ilmu masuk dan dipahami secara mendalam."],
+      "tip": "Arti kata kiasan ditentukan oleh konteks kalimatnya.",
+      "position": 3,
+      "isActive": true
+    }
+  ]
+}
