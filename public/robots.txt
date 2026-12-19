@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /exam/
+Disallow: /result/
+Disallow: /history/

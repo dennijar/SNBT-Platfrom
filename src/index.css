@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #4f46e5;
+  --color-accent: #135bec;
+  --color-background-light: #f5f6f8;
+  --color-background-dark: #0f1323;
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+}
+
+:root.dark { color-scheme: dark; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f5f6f8;
+  color: #0f172a;
+}
+
+.dark body { background: #0f1323; color: #f1f5f9; }
+
+.text-secondary { color: #45556c; }
+.dark .text-secondary { color: #a7b4c4; }
+.dark :where(.text-primary) { color: #a5b4fc; }
+
+button, input, select, textarea { font: inherit; }
+button:not(:disabled) { cursor: pointer; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgb(79 70 229 / 0.65);
+  outline-offset: 2px;
+}
+
+.dark :where(button, a, input, select, textarea):focus-visible { outline-color: #a5b4fc; }
+
+.fade-in { animation: fade-in 0.3s ease-out; }
+.progress-bar { transition: width 0.3s ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
