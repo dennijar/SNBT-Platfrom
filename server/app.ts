@@ -96,7 +96,7 @@ export function createApp(services: Services = createServices(), settings: AppCo
       next();
     });
   } else {
-    app.get('/', (_req, res) => res.json({ name: 'SNBT Prep API', driver: services.driverName }));
+    app.get('/', (_req, res) => res.json({ name: 'IdeaLearn API', driver: services.driverName }));
   }
 
   app.use(errorHandler);

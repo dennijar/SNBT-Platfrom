@@ -8,7 +8,7 @@ const seed = readFileSync(new URL('supabase/migrations/20261218000300_seed.sql',
 
 describe('kontrak migration Supabase (statik, bukan pengganti integration test RLS)', () => {
   it('mengaktifkan RLS pada seluruh tabel aplikasi', () => {
-    for (const table of ['profiles', 'tryouts', 'subtests', 'questions', 'access_tokens', 'attempts', 'answers']) {
+    for (const table of ['profiles', 'tryouts', 'subtests', 'questions', 'access_tokens', 'attempts', 'answers', 'learning_resources', 'learning_progress']) {
       expect(schema).toContain(`alter table public.${table} enable row level security;`);
     }
   });
@@ -40,15 +40,31 @@ describe('kontrak migration Supabase (statik, bukan pengganti integration test R
     expect(rpc).toContain('a.user_id = v_user_id');
   });
 
+  it('menyimpan provenance soal dan lisensi materi tanpa memberi akses langsung ke tabel soal', () => {
+    expect(schema).toContain('source_code text check');
+    expect(schema).toContain('license_url text check');
+    expect(seed).toContain('source_code');
+    expect(seed).toContain('license_note, license_url');
+    expect(rpc).toContain("'sourceCode', q.source_code");
+    expect(rpc).toContain("'licenseUrl', r.license_url");
+  });
+
   it('membuat RPC bank soal terfilter/paginasi tanpa field kunci', () => {
     const start = rpc.indexOf('create or replace function public.list_questions');
     const end = rpc.indexOf('revoke all on function', start);
     const body = rpc.slice(start, end);
     expect(body).toContain('p_subtest_id');
+    expect(body).toContain('p_tryout_id');
+    expect(body).toContain('p_track');
     expect(body).toContain('p_difficulty');
     expect(body).toContain('limit p_page_size offset');
     expect(body).not.toContain('correctOption');
+    expect(body).not.toContain('correct_option');
+    expect(body).not.toContain('optionScores');
+    expect(body).not.toContain('option_scores');
     expect(body).not.toContain('solutionSteps');
-    expect(rpc).toContain('grant execute on function public.list_questions(text, uuid, text, integer, integer) to authenticated;');
+    expect(rpc).toContain('grant execute on function public.list_questions(text, uuid, uuid, text, text, integer, integer) to authenticated;');
+    expect(rpc).toContain('grant execute on function public.list_learning_resources(text) to authenticated;');
+    expect(rpc).toContain('grant execute on function public.set_learning_progress(text, boolean) to authenticated;');
   });
 });

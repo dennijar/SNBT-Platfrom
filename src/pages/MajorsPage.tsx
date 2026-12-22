@@ -37,7 +37,7 @@ export function MajorsPage() {
 
   return (
     <div className="fade-in">
-      <PageHeader title="Navigasi Jurusan" description="Data peminat dan diterima dari tabel resmi SNPMB 2026, lengkap dengan sumber dan tahun." />
+      <PageHeader title="Navigasi Jurusan" description="Khusus jalur SNBT: data peminat dan diterima dari tabel resmi SNPMB 2026, lengkap dengan sumber dan tahun." />
       <Alert tone="info" className="mb-6">Dataset ini memuat prodi pada tabel <strong>“Prodi dengan Peminat Terbanyak SNBT 2026”</strong>, bukan seluruh prodi Indonesia. Rasio diterima/peminat bukan daya tampung dan bukan prediksi peluang individu.</Alert>
 
       <div className="mb-5 flex gap-2" aria-label="Pilih prioritas">

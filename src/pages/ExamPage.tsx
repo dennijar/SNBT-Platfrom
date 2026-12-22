@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Check, ChevronLeft, ChevronRight, Clock, LogOut, Save, Send } from 'lucide-react';
 import type { AttemptQuestions } from '../../shared/types';
+import { TRACKS } from '../../shared/tracks';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { Alert, Button, LoadingPage } from '../components/Ui';
 import { ApiError, api } from '../lib/api';
@@ -180,7 +181,7 @@ export function ExamPage() {
       <header className="border-b border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4">
         <div className="mx-auto grid max-w-5xl grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-4">
           <button type="button" disabled={submitting} onClick={() => { if (window.confirm('Keluar dari exam? Attempt tersimpan dan dapat dilanjutkan sebelum waktu habis.')) navigate('/'); }} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-slate-800"><LogOut className="h-5 w-5" /><span className="hidden sm:inline">Keluar</span></button>
-          <div className="min-w-0 text-center"><p className="text-xs text-secondary sm:text-sm">Soal {currentIndex + 1} dari {payload.questions.length}</p><p className="hidden truncate text-xs font-semibold text-primary sm:block">{payload.subtestName}</p></div>
+          <div className="min-w-0 text-center"><p className="text-xs text-secondary sm:text-sm">Soal {currentIndex + 1} dari {payload.questions.length}</p><p className="hidden truncate text-xs font-semibold text-primary sm:block">{TRACKS[payload.track].shortLabel} · {payload.frameworkYear} · {payload.subtestName}</p></div>
           <div className="flex items-center gap-2">
             <div role="timer" className={cn('flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm font-bold', remaining !== null && remaining <= 60 ? 'bg-red-50 text-red-700 dark:text-red-300 dark:bg-red-950/40' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200')} aria-label={`Sisa waktu ${formatTime(remaining ?? 0)}`}><Clock className="h-4 w-4" aria-hidden="true" /><span aria-hidden="true">{formatTime(remaining ?? 0)}</span></div>
             <ThemeToggle className="hidden sm:inline-flex" />
@@ -198,6 +199,8 @@ export function ExamPage() {
               <div className="mt-3 flex flex-wrap items-center gap-2"><span className="text-xs font-bold">Kirim ulang pada:</span>{failedNumbers.map((number) => <button key={number} type="button" onClick={() => setCurrentIndex(number - 1)} className="rounded-lg bg-amber-200 px-3 py-1 text-xs font-bold text-amber-950 hover:bg-amber-300 dark:bg-amber-800 dark:text-amber-100">Soal {number}</button>)}</div>
             </Alert>
           )}
+          <Alert tone="info" className="mb-5">{payload.scoringMode === 'weighted' ? `Paket ${TRACKS[payload.track].label}: pilih satu opsi. Bobot jawaban dihitung server dan baru ditampilkan pada review; bukan passing grade resmi.` : `${TRACKS[payload.track].label} · acuan ${payload.frameworkYear}: jawaban benar bernilai ${payload.pointsPerQuestion} poin pada paket ini. Persentase bukan skor resmi/IRT.`}</Alert>
+          <p className="mb-4 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-secondary dark:bg-slate-900">Sumber: {payload.sourceUrl ? <a href={payload.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">{payload.sourceName}</a> : payload.sourceName} · {payload.licenseNote} {payload.licenseUrl && <a href={payload.licenseUrl} target="_blank" rel="noreferrer" className="font-bold text-primary hover:underline">Baca lisensi</a>}</p>
           <div className="mb-3 flex items-center justify-between gap-3 text-xs"><span className="font-bold uppercase tracking-widest text-primary">{question.difficulty}</span><span className="flex items-center gap-1 text-secondary" role="status">{saveState === 'saving' ? <><Save className="h-4 w-4 animate-pulse" /> Menyimpan...</> : saveState === 'error' ? 'Belum tersimpan' : <><Check className="h-4 w-4 text-green-700 dark:text-green-300" /> Tersimpan di server</>}</span></div>
           <h1 className="text-xl font-bold leading-relaxed text-slate-900 dark:text-white sm:text-2xl">{question.prompt}</h1>
           <div className="mt-6 space-y-3" role="group" aria-label="Pilihan jawaban">

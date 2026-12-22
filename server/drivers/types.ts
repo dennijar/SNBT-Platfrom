@@ -4,6 +4,7 @@ import type {
   AttemptSummary,
   AuthSession,
   DashboardData,
+  LearningResource,
   Paginated,
   QuestionBankItem,
   QuestionQuery,
@@ -11,6 +12,7 @@ import type {
   TryoutSummary,
   User,
 } from '../../shared/types';
+import type { TrackId } from '../../shared/tracks';
 
 export interface RegisterInput {
   email: string;
@@ -43,6 +45,8 @@ export interface DataDriver {
   getAttemptResult(userId: string, attemptId: string): Promise<AttemptResult>;
   listAttempts(userId: string, page: number, pageSize: number): Promise<Paginated<AttemptSummary>>;
   getDashboard(userId: string): Promise<DashboardData>;
+  listLearningResources(userId: string, track?: TrackId): Promise<LearningResource[]>;
+  setLearningResourceCompleted(userId: string, resourceId: string, completed: boolean): Promise<void>;
 }
 
 export interface Services {

@@ -1,26 +1,35 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Session, User as SupabaseUser } from '@supabase/supabase-js';
+import type { UserClaims } from '@supabase/server';
 import type { AuthSession, User } from '../../shared/types';
 import { HttpError } from '../http';
 import { captureException } from '../monitoring';
+import type { SupabaseServerAdapter } from '../supabase-server';
 import type { AuthDriver, RegisterInput, SignUpResult } from './types';
 
-interface SupabaseAuthConfig {
+export interface SupabaseAuthConfig {
   url: string;
-  anonKey: string;
+  apiKey: string;
   clientUrl: string;
+  server?: SupabaseServerAdapter;
 }
 
-function mapUser(user: SupabaseUser): User {
-  const metadata = user.user_metadata as Record<string, unknown>;
-  const email = user.email ?? '';
+function mapIdentity(id: string, email: string, metadata: Record<string, unknown> | undefined): User {
   return {
-    id: user.id,
+    id,
     email,
-    fullName: typeof metadata.full_name === 'string' && metadata.full_name.trim()
+    fullName: typeof metadata?.full_name === 'string' && metadata.full_name.trim()
       ? metadata.full_name
       : email.split('@')[0] || 'Siswa SNBT',
   };
+}
+
+function mapUser(user: SupabaseUser): User {
+  return mapIdentity(user.id, user.email ?? '', user.user_metadata as Record<string, unknown>);
+}
+
+function mapClaims(claims: UserClaims): User {
+  return mapIdentity(claims.id, claims.email ?? '', claims.userMetadata);
 }
 
 function mapSession(session: Session): AuthSession {
@@ -32,11 +41,21 @@ function mapSession(session: Session): AuthSession {
   };
 }
 
+function sessionExpired() {
+  return new HttpError(401, 'SESSION_EXPIRED', 'Sesi berakhir. Silakan masuk kembali.');
+}
+
+function isSupabaseServerError(error: unknown): error is { source: string; status: number } {
+  if (typeof error !== 'object' || error === null) return false;
+  const candidate = error as Record<string, unknown>;
+  return candidate.source === '@supabase/server' && typeof candidate.status === 'number';
+}
+
 export class SupabaseAuthDriver implements AuthDriver {
   constructor(private readonly settings: SupabaseAuthConfig) {}
 
   private client() {
-    return createClient(this.settings.url, this.settings.anonKey, {
+    return createClient(this.settings.url, this.settings.apiKey, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     });
   }
@@ -66,8 +85,24 @@ export class SupabaseAuthDriver implements AuthDriver {
   }
 
   async getUser(accessToken: string): Promise<User> {
+    if (this.settings.server) {
+      let claims: UserClaims;
+      try {
+        claims = await this.settings.server.verifyUser(accessToken);
+      } catch (error) {
+        if (!isSupabaseServerError(error)) throw error;
+        if (error.status >= 500) {
+          captureException(error);
+          throw new HttpError(503, 'AUTH_UNAVAILABLE', 'Verifikasi sesi sementara tidak tersedia. Coba lagi nanti.');
+        }
+        throw sessionExpired();
+      }
+      if (claims.role !== 'authenticated') throw sessionExpired();
+      return mapClaims(claims);
+    }
+
     const { data, error } = await this.client().auth.getUser(accessToken);
-    if (error || !data.user) throw new HttpError(401, 'SESSION_EXPIRED', 'Sesi berakhir. Silakan masuk kembali.');
+    if (error || !data.user) throw sessionExpired();
     return mapUser(data.user);
   }
 
@@ -82,7 +117,7 @@ export class SupabaseAuthDriver implements AuthDriver {
       await fetch(`${this.settings.url}/auth/v1/logout?scope=global`, {
         method: 'POST',
         headers: {
-          apikey: this.settings.anonKey,
+          apikey: this.settings.apiKey,
           Authorization: `Bearer ${accessToken}`,
           'Content-Type': 'application/json',
         },

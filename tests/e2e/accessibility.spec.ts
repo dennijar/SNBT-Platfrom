@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { acceptDialogs, enterFirstAttempt, expectNoAxeViolations, login } from './helpers';
 
-test('audit axe pada login, dashboard, bank soal, dan jurusan', async ({ page }) => {
+test('audit axe pada login, dashboard, katalog belajar, Visi & Misi, bank soal, dan jurusan', async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto('/login');
   await expect(page.getByRole('heading', { name: 'Selamat datang kembali' })).toBeVisible();
@@ -9,6 +9,12 @@ test('audit axe pada login, dashboard, bank soal, dan jurusan', async ({ page })
 
   await login(page);
   await expectNoAxeViolations(page, 'dashboard');
+  await page.goto('/learn?track=cpns');
+  await expect(page.getByRole('heading', { name: 'Belajar Mandiri', level: 1 })).toBeVisible();
+  await expectNoAxeViolations(page, 'belajar mandiri');
+  await page.goto('/tentang');
+  await expect(page.getByRole('heading', { name: 'Visi & Misi IdeaLearn', level: 1 })).toBeVisible();
+  await expectNoAxeViolations(page, 'Visi & Misi');
   await page.goto('/questions');
   await expect(page.getByRole('heading', { name: 'Bank Soal Latihan' })).toBeVisible();
   await expectNoAxeViolations(page, 'bank soal');

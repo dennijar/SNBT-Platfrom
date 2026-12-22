@@ -1,0 +1,416 @@
+{
+  "source": {
+    "repository": "https://github.com/GodzillaCupu/latihan-seleksi-kerja",
+    "commit": "01459b43626a3cc93b81797253c4f0685a2c4334",
+    "attribution": "GodzillaCupu dan kontributor",
+    "copyright": "Copyright (c) 2026 GodzillaCupu dan kontributor",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseSnapshot": "LICENSE-CONTENT.md",
+    "snapshotDate": "2026-12-18",
+    "scope": "Only the 18 source items below were curated into IdeaLearn. Other source items are not imported or reviewed."
+  },
+  "files": [
+    {
+      "path": "packages/db/seed-data/cpns-twk.json",
+      "sha256": "e0568888a8af5adb21ea8c4853cf9ed70f2b0e57353321eddf400ab4f5ad685a",
+      "itemCount": 30
+    },
+    {
+      "path": "packages/db/seed-data/cpns-tiu.json",
+      "sha256": "9852db4fdfed247774d1f5ed2e1f6da272945befac117b34523b091ccebb8cfe",
+      "itemCount": 37
+    },
+    {
+      "path": "packages/db/seed-data/cpns-tkp.json",
+      "sha256": "a7a35aece488a9f09d595e06020d85a349e0c93d8e7120ac872756a344e5aa5d",
+      "itemCount": 45
+    }
+  ],
+  "questions": [
+    {
+      "sourceCode": "twk-001",
+      "sourceFile": "packages/db/seed-data/cpns-twk.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000042",
+      "sourceItem": {
+        "kode": "twk-001",
+        "topik": "Sejarah Pancasila",
+        "teks": "Ketua Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia (BPUPKI) adalah ...",
+        "pilihan": [
+          "Ir. Soekarno",
+          "Drs. Mohammad Hatta",
+          "dr. K.R.T. Radjiman Wedyodiningrat",
+          "Mr. Soepomo",
+          "Mr. Muhammad Yamin"
+        ],
+        "jawaban": 2,
+        "pembahasan": "BPUPKI diketuai dr. K.R.T. Radjiman Wedyodiningrat. Soekarno kemudian menjadi ketua PPKI, dengan Mohammad Hatta sebagai wakil.",
+        "sumber": "Sejarah perumusan Pancasila, Sekretariat Negara RI"
+      }
+    },
+    {
+      "sourceCode": "twk-002",
+      "sourceFile": "packages/db/seed-data/cpns-twk.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000043",
+      "sourceItem": {
+        "kode": "twk-002",
+        "topik": "Sejarah Pancasila",
+        "teks": "Istilah \"Pancasila\" sebagai nama dasar negara pertama kali dikemukakan oleh Ir. Soekarno dalam sidang BPUPKI pada tanggal ...",
+        "pilihan": [
+          "29 Mei 1945",
+          "31 Mei 1945",
+          "1 Juni 1945",
+          "22 Juni 1945",
+          "18 Agustus 1945"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Pidato Soekarno 1 Juni 1945 memperkenalkan istilah Pancasila. Tanggal ini ditetapkan sebagai Hari Lahir Pancasila (Keppres 24/2016).",
+        "sumber": "Keputusan Presiden Nomor 24 Tahun 2016"
+      }
+    },
+    {
+      "sourceCode": "twk-005",
+      "sourceFile": "packages/db/seed-data/cpns-twk.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000044",
+      "sourceItem": {
+        "kode": "twk-005",
+        "topik": "Bhinneka Tunggal Ika",
+        "teks": "Semboyan \"Bhinneka Tunggal Ika\" berasal dari kitab ...",
+        "pilihan": [
+          "Negarakertagama karya Mpu Prapanca",
+          "Sutasoma karya Mpu Tantular",
+          "Arjunawiwaha karya Mpu Kanwa",
+          "Pararaton",
+          "Bharatayuddha karya Mpu Sedah"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Bhinneka Tunggal Ika dikutip dari Kakawin Sutasoma karya Mpu Tantular (era Majapahit), yang berarti \"berbeda-beda tetapi tetap satu\".",
+        "sumber": "UUD 1945 Pasal 36A; UU 24/2009"
+      }
+    },
+    {
+      "sourceCode": "twk-006",
+      "sourceFile": "packages/db/seed-data/cpns-twk.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000045",
+      "sourceItem": {
+        "kode": "twk-006",
+        "topik": "Lambang Negara",
+        "teks": "Sila ketiga Pancasila dilambangkan dengan ...",
+        "pilihan": [
+          "Bintang",
+          "Rantai",
+          "Pohon beringin",
+          "Kepala banteng",
+          "Padi dan kapas"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Bintang = sila 1, rantai = sila 2, pohon beringin = sila 3, kepala banteng = sila 4, padi dan kapas = sila 5.",
+        "sumber": "UU 24/2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan"
+      }
+    },
+    {
+      "sourceCode": "twk-014",
+      "sourceFile": "packages/db/seed-data/cpns-twk.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000046",
+      "sourceItem": {
+        "kode": "twk-014",
+        "topik": "UUD 1945",
+        "teks": "Lembaga negara yang berwenang menguji undang-undang terhadap UUD 1945 adalah ...",
+        "pilihan": [
+          "Mahkamah Agung",
+          "Mahkamah Konstitusi",
+          "Komisi Yudisial",
+          "MPR",
+          "DPR"
+        ],
+        "jawaban": 1,
+        "pembahasan": "Pasal 24C ayat (1): MK menguji UU terhadap UUD. Mahkamah Agung menguji peraturan di bawah UU terhadap UU (Pasal 24A).",
+        "sumber": "UUD 1945 Pasal 24A dan 24C"
+      }
+    },
+    {
+      "sourceCode": "twk-018",
+      "sourceFile": "packages/db/seed-data/cpns-twk.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000047",
+      "sourceItem": {
+        "kode": "twk-018",
+        "topik": "Sejarah Pergerakan",
+        "teks": "Tanggal berdirinya Budi Utomo yang diperingati sebagai Hari Kebangkitan Nasional adalah ...",
+        "pilihan": [
+          "20 Mei 1908",
+          "28 Oktober 1928",
+          "2 Mei 1889",
+          "10 November 1945",
+          "16 Oktober 1905"
+        ],
+        "jawaban": 0,
+        "pembahasan": "Budi Utomo didirikan 20 Mei 1908 oleh Dr. Soetomo dan para pelajar STOVIA.",
+        "sumber": "Sejarah pergerakan nasional"
+      }
+    },
+    {
+      "sourceCode": "tiu-022",
+      "sourceFile": "packages/db/seed-data/cpns-tiu.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000048",
+      "sourceItem": {
+        "kode": "tiu-022",
+        "topik": "Soal Cerita",
+        "teks": "Harga barang Rp200.000 didiskon 20%, lalu didiskon lagi 10%. Harga akhirnya ...",
+        "pilihan": [
+          "Rp140.000",
+          "Rp144.000",
+          "Rp150.000",
+          "Rp156.000",
+          "Rp160.000"
+        ],
+        "jawaban": 1,
+        "pembahasan": "200.000 × 0,8 × 0,9 = 144.000. Diskon bertingkat tidak dijumlah (bukan 30%)."
+      }
+    },
+    {
+      "sourceCode": "tiu-012",
+      "sourceFile": "packages/db/seed-data/cpns-tiu.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000049",
+      "sourceItem": {
+        "kode": "tiu-012",
+        "topik": "Pemahaman Bacaan",
+        "teks": "\"Banyak instansi mengumpulkan data dalam jumlah besar, tetapi tidak semuanya mampu mengubahnya menjadi kebijakan. Tanpa pertanyaan yang jelas, data hanya menjadi tumpukan angka. Oleh karena itu, kemampuan merumuskan masalah sama pentingnya dengan kemampuan mengolah data.\"\n\nIde pokok paragraf di atas adalah ...",
+        "pilihan": [
+          "Instansi besar selalu memiliki banyak data",
+          "Data tidak berguna bagi instansi",
+          "Merumuskan masalah sama pentingnya dengan mengolah data",
+          "Pengolahan data membutuhkan biaya besar",
+          "Semua instansi gagal memanfaatkan data"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Ide pokok ada di kalimat terakhir yang diawali \"Oleh karena itu\". Pilihan lain tidak didukung teks atau terlalu ekstrem."
+      }
+    },
+    {
+      "sourceCode": "tiu-013",
+      "sourceFile": "packages/db/seed-data/cpns-tiu.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000050",
+      "sourceItem": {
+        "kode": "tiu-013",
+        "topik": "Deret",
+        "teks": "2, 6, 12, 20, 30, ...",
+        "pilihan": [
+          "36",
+          "40",
+          "42",
+          "44",
+          "48"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Selisih 4, 6, 8, 10 → berikutnya +12 → 42."
+      }
+    },
+    {
+      "sourceCode": "tiu-016",
+      "sourceFile": "packages/db/seed-data/cpns-tiu.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000051",
+      "sourceItem": {
+        "kode": "tiu-016",
+        "topik": "Deret",
+        "teks": "A, C, F, J, O, ...",
+        "pilihan": [
+          "S",
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "jawaban": 2,
+        "pembahasan": "Posisi huruf 1, 3, 6, 10, 15 (selisih 2, 3, 4, 5) → 21 = U."
+      }
+    },
+    {
+      "sourceCode": "tiu-035",
+      "sourceFile": "packages/db/seed-data/cpns-tiu.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000052",
+      "sourceItem": {
+        "kode": "tiu-035",
+        "topik": "Analitis",
+        "teks": "Sudut terkecil antara jarum jam dan jarum menit pada pukul 03.30 adalah ...",
+        "pilihan": [
+          "60°",
+          "75°",
+          "90°",
+          "105°",
+          "120°"
+        ],
+        "jawaban": 1,
+        "pembahasan": "|30 × 3 − 5,5 × 30| = |90 − 165| = 75°. Jarum jam ikut bergeser setengah jalan menuju angka 4."
+      }
+    },
+    {
+      "sourceCode": "tiu-036",
+      "sourceFile": "packages/db/seed-data/cpns-tiu.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000053",
+      "sourceItem": {
+        "kode": "tiu-036",
+        "topik": "Silogisme",
+        "teks": "Semua pegawai bidang TI wajib mengikuti pelatihan.\nSebagian peserta pelatihan mendapat sertifikat.\nKesimpulan yang tepat adalah ...",
+        "pilihan": [
+          "Semua pegawai bidang TI mendapat sertifikat",
+          "Sebagian pegawai bidang TI mendapat sertifikat",
+          "Tidak ada pegawai bidang TI yang mendapat sertifikat",
+          "Semua yang mendapat sertifikat adalah pegawai bidang TI",
+          "Tidak dapat ditarik kesimpulan yang pasti"
+        ],
+        "jawaban": 4,
+        "pembahasan": "Peserta yang mendapat sertifikat belum tentu pegawai bidang TI, jadi tidak ada kesimpulan pasti."
+      }
+    },
+    {
+      "sourceCode": "tkp-017",
+      "sourceFile": "packages/db/seed-data/cpns-tkp.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000054",
+      "sourceItem": {
+        "kode": "tkp-017",
+        "topik": "Sosial Budaya",
+        "teks": "Rekan kerja Anda sering bercanda dengan menyinggung suku tertentu. Anda ...",
+        "pilihan": [
+          "Ikut tertawa agar suasana cair",
+          "Menegurnya secara baik-baik bahwa candaan itu bisa menyakiti orang lain",
+          "Diam saja",
+          "Melaporkannya ke media sosial",
+          "Menjauhinya"
+        ],
+        "skor": [
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        "pembahasan": "Menjaga kerukunan dengan menegur secara santun, bukan membiarkan atau mempermalukan."
+      }
+    },
+    {
+      "sourceCode": "tkp-024",
+      "sourceFile": "packages/db/seed-data/cpns-tkp.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000055",
+      "sourceItem": {
+        "kode": "tkp-024",
+        "topik": "TIK",
+        "teks": "Anda menerima pesan berantai di grup kantor yang berisi informasi mengejutkan tetapi belum jelas sumbernya. Anda ...",
+        "pilihan": [
+          "Meneruskannya agar semua waspada",
+          "Mengecek kebenarannya dari sumber resmi sebelum menanggapi atau menyebarkan",
+          "Mengabaikannya",
+          "Menghapusnya",
+          "Bertanya di grup apakah ini benar"
+        ],
+        "skor": [
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        "pembahasan": "Literasi digital: verifikasi sebelum membagikan informasi."
+      }
+    },
+    {
+      "sourceCode": "tkp-025",
+      "sourceFile": "packages/db/seed-data/cpns-tkp.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000056",
+      "sourceItem": {
+        "kode": "tkp-025",
+        "topik": "TIK",
+        "teks": "Rekan meminta kata sandi akun aplikasi kepegawaian Anda karena akunnya terkunci. Anda ...",
+        "pilihan": [
+          "Memberikannya karena ia rekan dekat",
+          "Menolak dan membantunya menghubungi admin untuk membuka akunnya",
+          "Memberikannya lalu segera mengganti kata sandi",
+          "Mengerjakan tugasnya memakai akun Anda",
+          "Menolak tanpa membantu"
+        ],
+        "skor": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "pembahasan": "Keamanan informasi: kredensial bersifat pribadi; bantu lewat jalur yang benar."
+      }
+    },
+    {
+      "sourceCode": "tkp-027",
+      "sourceFile": "packages/db/seed-data/cpns-tkp.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000057",
+      "sourceItem": {
+        "kode": "tkp-027",
+        "topik": "TIK",
+        "teks": "Anda menerima surel yang tampak dari bank, meminta Anda mengklik tautan untuk memperbarui data. Anda ...",
+        "pilihan": [
+          "Mengklik tautan dan mengisi data",
+          "Tidak mengklik, memverifikasi lewat kanal resmi bank, dan melaporkannya ke tim TI",
+          "Meneruskannya ke rekan untuk ditanyakan",
+          "Membalas surel untuk bertanya",
+          "Menghapusnya saja"
+        ],
+        "skor": [
+          1,
+          5,
+          3,
+          2,
+          4
+        ],
+        "pembahasan": "Waspada phishing: jangan klik, verifikasi, dan laporkan agar orang lain terlindungi."
+      }
+    },
+    {
+      "sourceCode": "tkp-036",
+      "sourceFile": "packages/db/seed-data/cpns-tkp.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000058",
+      "sourceItem": {
+        "kode": "tkp-036",
+        "topik": "Profesionalisme",
+        "teks": "Anda membuat kesalahan yang menyebabkan keterlambatan proyek tim. Anda ...",
+        "pilihan": [
+          "Menyalahkan kondisi",
+          "Mengakui kesalahan, meminta maaf, dan mengusulkan langkah perbaikan",
+          "Diam berharap tidak ada yang tahu",
+          "Menyalahkan rekan",
+          "Mengakui jika ditanya"
+        ],
+        "skor": [
+          3,
+          5,
+          2,
+          1,
+          4
+        ],
+        "pembahasan": "Bertanggung jawab atas kesalahan dan fokus pada solusi."
+      }
+    },
+    {
+      "sourceCode": "tkp-038",
+      "sourceFile": "packages/db/seed-data/cpns-tkp.json",
+      "ideaLearnQuestionId": "30000000-0000-4000-8000-000000000059",
+      "sourceItem": {
+        "kode": "tkp-038",
+        "topik": "Profesionalisme",
+        "teks": "Rekan kerja sering datang terlambat dan Anda diminta mengisi daftar hadirnya. Anda ...",
+        "pilihan": [
+          "Mengisinya karena solidaritas",
+          "Menolak dan mengingatkannya untuk datang tepat waktu",
+          "Mengisinya sesekali saja",
+          "Melaporkannya ke atasan tanpa bicara dengannya",
+          "Membiarkan tanpa komentar"
+        ],
+        "skor": [
+          1,
+          5,
+          2,
+          4,
+          3
+        ],
+        "pembahasan": "Jujur dan disiplin; tidak memanipulasi kehadiran."
+      }
+    }
+  ]
+}

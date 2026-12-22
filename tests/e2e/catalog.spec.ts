@@ -5,11 +5,11 @@ test('bank soal mendukung pagination, filter subtes/tingkat, pencarian, dan rese
   await login(page);
   await page.getByRole('link', { name: 'Bank Soal', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Bank Soal Latihan' })).toBeVisible();
-  await expect(page.getByText(/9 soal ditemukan.*halaman 1 dari 2/)).toBeVisible();
+  await expect(page.getByText(/59 soal ditemukan.*halaman 1 dari 12/)).toBeVisible();
   await expect(page.getByText(/Semua anggota klub A/)).toBeVisible();
 
   await page.getByRole('button', { name: /Berikutnya/ }).click();
-  await expect(page.getByText(/9 soal ditemukan.*halaman 2 dari 2/)).toBeVisible();
+  await expect(page.getByText(/59 soal ditemukan.*halaman 2 dari 12/)).toBeVisible();
   await expect(page.getByText(/Rata-rata empat bilangan/)).toBeVisible();
   await expect(page.getByText(/Kunci Jawaban/)).toHaveCount(0);
 
@@ -22,7 +22,7 @@ test('bank soal mendukung pagination, filter subtes/tingkat, pencarian, dan rese
   await page.getByRole('button', { name: 'Cari', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Soal tidak ditemukan' })).toBeVisible();
   await page.getByRole('button', { name: 'Reset Filter' }).click();
-  await expect(page.getByText(/9 soal ditemukan/)).toBeVisible();
+  await expect(page.getByText(/59 soal ditemukan/)).toBeVisible();
 
   await page.getByLabel('Cari soal atau subtes').fill('tabung');
   await page.getByRole('button', { name: 'Cari', exact: true }).click();

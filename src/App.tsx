@@ -11,6 +11,8 @@ import { ResultPage } from './pages/ResultPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { MajorsPage } from './pages/MajorsPage';
 import { QuestionBankPage } from './pages/QuestionBankPage';
+import { LearningPage } from './pages/LearningPage';
+import { AboutPage } from './pages/AboutPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 
@@ -45,6 +47,8 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route index element={<DashboardPage />} />
             <Route path="/tryout" element={<TryoutCatalogPage />} />
+            <Route path="/learn" element={<LearningPage />} />
+            <Route path="/tentang" element={<AboutPage />} />
             <Route path="/tryout/:tryoutId/verify" element={<TokenVerificationPage />} />
             <Route path="/tryout/:tryoutId/subtests" element={<SubtestSelectionPage />} />
             <Route path="/history" element={<HistoryPage />} />

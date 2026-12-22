@@ -11,6 +11,16 @@ const supabaseEnv = {
   ALLOW_DEV_AUTH: 'false',
 } satisfies NodeJS.ProcessEnv;
 
+const publishableEnv = {
+  NODE_ENV: 'production',
+  DATA_DRIVER: 'supabase',
+  SUPABASE_URL: 'https://example.supabase.co',
+  SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test_key_123456',
+  SUPABASE_JWKS_URL: 'https://example.supabase.co/auth/v1/.well-known/jwks.json',
+  ALLOW_DEMO_MODE: 'false',
+  ALLOW_DEV_AUTH: 'false',
+} satisfies NodeJS.ProcessEnv;
+
 describe('loadConfig', () => {
   it('mengunci demo mode false secara default', () => {
     const config = loadConfig({ NODE_ENV: 'test' });
@@ -59,10 +69,18 @@ describe('loadConfig', () => {
 
   it('mewajibkan kredensial Supabase dan cookie secure pada production', () => {
     expect(() => loadConfig({ NODE_ENV: 'production', DATA_DRIVER: 'supabase' }))
-      .toThrow(/SUPABASE_URL dan SUPABASE_ANON_KEY wajib/);
+      .toThrow(/SUPABASE_URL dan SUPABASE_PUBLISHABLE_KEY/);
     const config = loadConfig(supabaseEnv);
     expect(config.DATA_DRIVER).toBe('supabase');
     expect(config.COOKIE_SECURE).toBe(true);
     expect(config.ALLOW_DEMO_MODE).toBe(false);
+  });
+
+  it('menerima publishable key dan JWKS serta menolak format key yang keliru', () => {
+    const config = loadConfig(publishableEnv);
+    expect(config.SUPABASE_PUBLISHABLE_KEY).toBe(publishableEnv.SUPABASE_PUBLISHABLE_KEY);
+    expect(config.SUPABASE_JWKS_URL).toBe(publishableEnv.SUPABASE_JWKS_URL);
+    expect(() => loadConfig({ ...publishableEnv, SUPABASE_PUBLISHABLE_KEY: 'legacy-key-1234567890' }))
+      .toThrow(/format sb_publishable_/);
   });
 });

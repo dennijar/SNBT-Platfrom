@@ -23,28 +23,35 @@ async function startAttempt(driver: MemoryDataDriver, userId = USER_A, subtestIn
 }
 
 describe('MemoryDataDriver', () => {
-  it('memfilter dan memaginasi bank soal tanpa membocorkan kunci atau pembahasan', async () => {
+  it('memfilter jalur/tryout/subtes dan memaginasi bank soal tanpa membocorkan kunci atau pembahasan', async () => {
     const { driver } = setup();
-    const firstPage = await driver.listQuestions({ page: 1, pageSize: 5 });
-    const secondPage = await driver.listQuestions({ page: 2, pageSize: 5 });
+    const tryouts = await driver.listTryouts();
+    expect(tryouts).toHaveLength(5);
+    expect(new Set(tryouts.map((tryout) => tryout.track))).toEqual(new Set(['snbt', 'cpns', 'kedinasan']));
+    const all = await driver.listQuestions({ page: 1, pageSize: 50 });
+    expect(all.total).toBe(59);
 
+    const firstPage = await driver.listQuestions({ tryoutId: tryouts[0].id, page: 1, pageSize: 5 });
+    const secondPage = await driver.listQuestions({ tryoutId: tryouts[0].id, page: 2, pageSize: 5 });
     expect(firstPage.total).toBe(9);
     expect(firstPage.totalPages).toBe(2);
     expect(firstPage.items).toHaveLength(5);
     expect(secondPage.items).toHaveLength(4);
     expect(JSON.stringify(firstPage)).not.toContain('correctOption');
     expect(JSON.stringify(firstPage)).not.toContain('solutionSteps');
+    expect(JSON.stringify(firstPage)).not.toContain('optionScores');
 
-    const tryouts = await driver.listTryouts();
     const subtestId = tryouts[0].subtests[0].id;
     const filtered = await driver.listQuestions({ subtestId, page: 1, pageSize: 50 });
     expect(filtered.total).toBe(3);
     expect(filtered.items.every((item) => item.subtestId === subtestId)).toBe(true);
+    const trackFiltered = await driver.listQuestions({ track: 'cpns', page: 1, pageSize: 50 });
+    expect(trackFiltered.total).toBe(27);
+    expect(trackFiltered.items.every((item) => item.track === 'cpns' && item.frameworkYear === 2026)).toBe(true);
 
     const search = await driver.listQuestions({ q: 'tabung', page: 1, pageSize: 50 });
     expect(search.total).toBe(1);
     expect(search.items[0].prompt).toContain('tabung');
-
     const combined = await driver.listQuestions({ q: 'tabung', subtestId, page: 1, pageSize: 50 });
     expect(combined.total).toBe(0);
   });
@@ -93,6 +100,9 @@ describe('MemoryDataDriver', () => {
 
     const result = await driver.submitAttempt(USER_A, started.attemptId);
     expect(result.score).toBe(67);
+    expect(result.rawScore).toBe(2);
+    expect(result.maxScore).toBe(3);
+    expect(result.track).toBe('snbt');
     expect(result.correctCount).toBe(2);
     expect(result.totalQuestions).toBe(3);
     expect(result.questions[0].correctOption).toBe(0);
@@ -152,6 +162,54 @@ describe('MemoryDataDriver', () => {
     expect(result.status).toBe('submitted');
     expect(result.durationSeconds).toBe(600);
     expect(result.score).toBe(33);
+  });
+
+  it('menghitung TKP weighted dari bobot opsi dan menyimpan raw/max score', async () => {
+    const { driver } = setup();
+    const tryouts = await driver.listTryouts();
+    const cpns = tryouts.find((tryout) => tryout.track === 'cpns')!;
+    const subtest = cpns.subtests.find((item) => item.scoringMode === 'weighted')!;
+    const started = await driver.startAttempt(USER_A, cpns.id, subtest.id, 'CPNS-SEED-2026');
+    const payload = await driver.getAttemptQuestions(USER_A, started.attemptId);
+    expect(payload.scoringMode).toBe('weighted');
+    expect(payload.pointsPerQuestion).toBe(5);
+    expect(JSON.stringify(payload)).not.toContain('optionScores');
+    expect(JSON.stringify(payload)).not.toContain('correctOption');
+    await driver.saveAnswer(USER_A, started.attemptId, payload.questions[0].id, 2); // 5
+    await driver.saveAnswer(USER_A, started.attemptId, payload.questions[1].id, 0); // 1
+    await driver.saveAnswer(USER_A, started.attemptId, payload.questions[2].id, 3); // 5
+    const result = await driver.submitAttempt(USER_A, started.attemptId);
+    expect(result).toMatchObject({ rawScore: 11, maxScore: 15, score: 73, correctCount: 2, totalQuestions: 3 });
+    expect(result.questions[0].optionScores).toEqual([1, 1, 5, 1, 2]);
+    expect(result.questions[0].solutionSteps.length).toBeGreaterThan(0);
+  });
+
+  it('menolak token dan subtes lintas tryout', async () => {
+    const { driver } = setup();
+    const tryouts = await driver.listTryouts();
+    const cpns = tryouts.find((tryout) => tryout.track === 'cpns')!;
+    const snbt = tryouts.find((tryout) => tryout.track === 'snbt')!;
+    await expect(driver.startAttempt(USER_A, cpns.id, snbt.subtests[0].id, 'CPNS-SEED-2026'))
+      .rejects.toMatchObject({ status: 404, code: 'SUBTEST_NOT_FOUND' });
+    await expect(driver.startAttempt(USER_A, cpns.id, cpns.subtests[0].id, 'SNBT-SEED-2026'))
+      .rejects.toMatchObject({ status: 403, code: 'INVALID_TOKEN' });
+  });
+
+  it('menyimpan checklist per pengguna dan memfilter materi berdasarkan jalur', async () => {
+    const { driver } = setup();
+    const all = await driver.listLearningResources(USER_A);
+    expect(all).toHaveLength(18);
+    expect(all.every((resource) => resource.completed === false)).toBe(true);
+    expect((await driver.listLearningResources(USER_A, 'cpns')).every((resource) => resource.track === 'cpns')).toBe(true);
+    await driver.setLearningResourceCompleted(USER_A, 'cpns-kepmen-674-2026', true);
+    expect((await driver.listLearningResources(USER_A)).find((resource) => resource.id === 'cpns-kepmen-674-2026')?.completed).toBe(true);
+    expect((await driver.listLearningResources(USER_B)).find((resource) => resource.id === 'cpns-kepmen-674-2026')?.completed).toBe(false);
+    expect((await driver.getDashboard(USER_A)).learningCompleted).toBe(1);
+    expect((await driver.getDashboard(USER_B)).learningCompleted).toBe(0);
+    await driver.setLearningResourceCompleted(USER_A, 'cpns-kepmen-674-2026', false);
+    expect((await driver.getDashboard(USER_A)).learningCompleted).toBe(0);
+    await expect(driver.setLearningResourceCompleted(USER_A, 'not-a-resource', true))
+      .rejects.toMatchObject({ status: 404, code: 'RESOURCE_NOT_FOUND' });
   });
 
   it('memaginasi riwayat dan menghitung dashboard hanya dari attempt milik pengguna', async () => {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Compass, FileQuestion, GraduationCap, History, LayoutDashboard, ListChecks, LogOut, Menu, X } from 'lucide-react';
+import { BookOpen, Compass, FileQuestion, GraduationCap, History, LayoutDashboard, ListChecks, LogOut, Menu, Target, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { cn } from '../lib/utils';
 import { ThemeToggle } from './ThemeToggle';
@@ -8,13 +8,17 @@ import { ThemeToggle } from './ThemeToggle';
 const menuItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/tryout', label: 'Try Out', icon: ListChecks, end: false },
+  { to: '/learn', label: 'Belajar Mandiri', icon: BookOpen, end: false },
   { to: '/history', label: 'Riwayat', icon: History, end: false },
   { to: '/questions', label: 'Bank Soal', icon: FileQuestion, end: false },
   { to: '/majors', label: 'Navigasi Jurusan', icon: Compass, end: false },
+  { to: '/tentang', label: 'Visi & Misi', icon: Target, end: false },
 ];
 
 function pageTitle(pathname: string) {
   if (pathname.startsWith('/tryout')) return 'Try Out';
+  if (pathname.startsWith('/learn')) return 'Belajar Mandiri';
+  if (pathname.startsWith('/tentang')) return 'Visi & Misi IdeaLearn';
   if (pathname.startsWith('/history')) return 'Riwayat Try Out';
   if (pathname.startsWith('/questions')) return 'Bank Soal';
   if (pathname.startsWith('/majors')) return 'Navigasi Jurusan';
@@ -70,7 +74,7 @@ export function AppLayout() {
     navigate('/login', { replace: true });
   };
 
-  const initials = user?.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'SN';
+  const initials = user?.fullName.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'IL';
 
   return (
     <div className="min-h-screen bg-background-light dark:bg-background-dark lg:flex lg:h-screen lg:overflow-hidden">
@@ -92,8 +96,8 @@ export function AppLayout() {
           <div className="mb-8 flex items-center gap-3 px-2">
             <div className="rounded-xl bg-primary p-2.5 text-white"><GraduationCap className="h-6 w-6" aria-hidden="true" /></div>
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-primary dark:text-white">SNBT Prep</p>
-              <p className="text-xs text-secondary">Belajar terarah, hasil terukur</p>
+              <p className="font-bold text-primary dark:text-white">IdeaLearn</p>
+              <p className="text-xs text-secondary">CPNS · Kedinasan · SNBT</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden" aria-label="Tutup menu"><X className="h-5 w-5" /></button>
           </div>

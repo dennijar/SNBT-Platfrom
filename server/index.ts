@@ -5,7 +5,7 @@ import { initMonitoring } from './monitoring';
 initMonitoring();
 const app = createApp();
 const server = app.listen(config.PORT, '0.0.0.0', () => {
-  console.log(`SNBT Prep API siap pada port ${config.PORT} (${config.DATA_DRIVER}).`);
+  console.log(`IdeaLearn API siap pada port ${config.PORT} (${config.DATA_DRIVER}).`);
 });
 
 function shutdown() {

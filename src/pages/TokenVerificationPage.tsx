@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, KeyRound, ShieldCheck } from 'lucide-react';
+import { TRACKS } from '../../shared/tracks';
 import { Alert, Button, Card, LoadingPage, PageHeader } from '../components/Ui';
 import { useTryout } from '../hooks/useTryout';
 import { api } from '../lib/api';
@@ -35,14 +36,15 @@ export function TokenVerificationPage() {
 
   return (
     <div className="mx-auto max-w-2xl fade-in">
-      <PageHeader title="Verifikasi Akses" description={tryout.title} />
+      <PageHeader title="Verifikasi Akses" description={`${tryout.title} · ${TRACKS[tryout.track].label} · ${tryout.frameworkYear}`} />
+      <Alert tone="info" className="mb-5">Paket ini berisi {tryout.subtests.reduce((sum, subtest) => sum + subtest.questionCount, 0)} soal original untuk latihan singkat. Bukan naskah resmi dan bukan simulasi penuh.</Alert>
       <Card className="p-6 sm:p-8">
         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary"><KeyRound className="h-8 w-8" /></div>
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && <Alert tone="error">{error}</Alert>}
           <div>
             <label htmlFor="access-token" className="mb-2 block text-sm font-semibold dark:text-slate-200">Token akses</label>
-            <input id="access-token" value={token} onChange={(event) => { setToken(event.target.value); setError(null); }} required minLength={8} maxLength={128} pattern="[A-Za-z0-9-]+" autoComplete="off" spellCheck={false} className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-mono font-semibold uppercase tracking-wider dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="SNBT-XXXX-XXXX" />
+            <input id="access-token" value={token} onChange={(event) => { setToken(event.target.value); setError(null); }} required minLength={8} maxLength={128} pattern="[A-Za-z0-9-]+" autoComplete="off" spellCheck={false} className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-mono font-semibold uppercase tracking-wider dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="IDEALEARN-XXXX-XXXX" />
           </div>
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/30">
             <input type="checkbox" checked={ready} onChange={(event) => setReady(event.target.checked)} className="mt-1 h-5 w-5" />

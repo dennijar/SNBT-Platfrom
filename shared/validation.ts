@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TRACK_IDS } from './tracks';
 
 export const uuidSchema = z.string().uuid();
 export const emailSchema = z.string().trim().email().max(254);
@@ -45,5 +46,24 @@ export const paginationSchema = z.object({
 export const questionQuerySchema = paginationSchema.extend({
   q: z.string().trim().max(100).optional(),
   subtestId: uuidSchema.optional(),
+  tryoutId: uuidSchema.optional(),
+  track: z.enum(TRACK_IDS).optional(),
   difficulty: z.enum(['Mudah', 'Sedang', 'Sulit']).optional(),
+});
+
+export const tryoutQuerySchema = z.object({
+  track: z.enum(TRACK_IDS).optional(),
+});
+
+export const learningQuerySchema = z.object({
+  track: z.enum(TRACK_IDS).optional(),
+});
+
+export const learningResourceIdSchema = z.string().trim()
+  .min(3)
+  .max(80)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'ID materi tidak valid');
+
+export const learningProgressSchema = z.object({
+  completed: z.boolean(),
 });
