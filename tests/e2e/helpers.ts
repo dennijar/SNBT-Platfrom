@@ -27,7 +27,7 @@ export async function login(page: Page) {
 export async function enterFirstAttempt(page: Page) {
   await page.getByRole('link', { name: 'Try Out', exact: true }).first().click();
   await expect(page.getByRole('heading', { name: 'Katalog Try Out' })).toBeVisible();
-  await page.getByRole('link', { name: /Verifikasi & Kerjakan/ }).click();
+  await page.getByRole('link', { name: /Verifikasi & Kerjakan/ }).first().click();
   await page.getByLabel('Token akses').fill(TOKEN);
   await page.getByRole('checkbox', { name: /Saya siap memulai/ }).check();
   await page.getByRole('button', { name: 'Lanjut ke Subtes' }).click();

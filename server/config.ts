@@ -11,6 +11,9 @@ const envSchema = z.object({
   DATA_DRIVER: z.enum(['memory', 'supabase']).optional(),
   SUPABASE_URL: z.string().url().optional(),
   SUPABASE_ANON_KEY: z.string().min(20).optional(),
+  SUPABASE_PUBLISHABLE_KEY: z.string().min(20).regex(/^sb_publishable_/, 'SUPABASE_PUBLISHABLE_KEY harus memakai format sb_publishable_.').optional(),
+  SUPABASE_JWKS: z.string().optional(),
+  SUPABASE_JWKS_URL: z.string().url().optional(),
   CLIENT_URL: z.string().url().default('http://localhost:3000'),
   ALLOW_DEMO_MODE: z.enum(['true', 'false']).default('false'),
   ALLOW_DEV_AUTH: z.enum(['true', 'false']).default('false'),
@@ -47,8 +50,9 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
   if (parsed.NODE_ENV === 'production' && parsed.ALLOW_DEV_AUTH === 'true') {
     throw new Error('ALLOW_DEV_AUTH harus false pada production.');
   }
-  if (dataDriver === 'supabase' && (!parsed.SUPABASE_URL || !parsed.SUPABASE_ANON_KEY)) {
-    throw new Error('SUPABASE_URL dan SUPABASE_ANON_KEY wajib diisi untuk driver Supabase.');
+  const supabaseApiKey = parsed.SUPABASE_PUBLISHABLE_KEY ?? parsed.SUPABASE_ANON_KEY;
+  if (dataDriver === 'supabase' && (!parsed.SUPABASE_URL || !supabaseApiKey)) {
+    throw new Error('SUPABASE_URL dan SUPABASE_PUBLISHABLE_KEY (atau SUPABASE_ANON_KEY legacy) wajib diisi untuk driver Supabase.');
   }
 
   return {

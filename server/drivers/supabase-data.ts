@@ -6,12 +6,14 @@ import type {
   AttemptResult,
   AttemptSummary,
   DashboardData,
+  LearningResource,
   Paginated,
   QuestionBankItem,
   QuestionQuery,
   StartAttemptResponse,
   TryoutSummary,
 } from '../../shared/types';
+import type { TrackId } from '../../shared/tracks';
 import { HttpError } from '../http';
 import { captureException } from '../monitoring';
 import type { DataDriver } from './types';
@@ -28,6 +30,7 @@ const errorMap: Record<string, { status: number; message: string }> = {
   ATTEMPT_EXPIRED: { status: 409, message: 'Waktu attempt telah habis.' },
   ATTEMPT_IN_PROGRESS: { status: 409, message: 'Attempt masih berjalan.' },
   ATTEMPT_ALREADY_SUBMITTED: { status: 409, message: 'Attempt sudah dikumpulkan.' },
+  RESOURCE_NOT_FOUND: { status: 404, message: 'Materi belajar tidak ditemukan.' },
 };
 
 function mapRpcError(error: PostgrestError) {
@@ -61,6 +64,8 @@ export class SupabaseDataDriver implements DataDriver {
     return this.rpc<Paginated<QuestionBankItem>>('list_questions', {
       p_q: query.q ?? null,
       p_subtest_id: query.subtestId ?? null,
+      p_tryout_id: query.tryoutId ?? null,
+      p_track: query.track ?? null,
       p_difficulty: query.difficulty ?? null,
       p_page: query.page,
       p_page_size: query.pageSize,
@@ -105,6 +110,17 @@ export class SupabaseDataDriver implements DataDriver {
 
   getDashboard(_userId: string) {
     return this.rpc<DashboardData>('get_dashboard', {});
+  }
+
+  listLearningResources(_userId: string, track?: TrackId) {
+    return this.rpc<LearningResource[]>('list_learning_resources', { p_track: track ?? null });
+  }
+
+  async setLearningResourceCompleted(_userId: string, resourceId: string, completed: boolean) {
+    await this.rpc<null>('set_learning_progress', {
+      p_resource_id: resourceId,
+      p_completed: completed,
+    });
   }
 }
 

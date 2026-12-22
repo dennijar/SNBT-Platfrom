@@ -54,7 +54,13 @@ describe('API integration dengan adapter memory', () => {
 
     const tryouts = await agent.get('/api/tryouts');
     expect(tryouts.status).toBe(200);
+    expect(tryouts.body).toHaveLength(5);
     expect(tryouts.body[0].subtests).toHaveLength(3);
+    expect(tryouts.body.find((item: { id: string }) => item.id === '10000000-0000-4000-8000-000000000005')).toMatchObject({
+      sourceType: 'external-practice',
+      sourceName: 'GodzillaCupu dan kontributor',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    });
 
     const invalidToken = { tryoutId: TRYOUT_ID, subtestId: SUBTEST_ID, token: 'TOKEN-SALAH-123' };
     expect((await agent.post('/api/tokens/verify').send(invalidToken)).status).toBe(403);
@@ -68,6 +74,7 @@ describe('API integration dengan adapter memory', () => {
     expect(questions.body.questions).toHaveLength(3);
     expect(JSON.stringify(questions.body)).not.toContain('correctOption');
     expect(JSON.stringify(questions.body)).not.toContain('solutionSteps');
+    expect(questions.body.licenseNote).toContain('Soal latihan original IdeaLearn');
     const questionId = questions.body.questions[0].id as string;
 
     expect((await agent.put(`/api/attempts/${attemptId}/answers/${questionId}`).send({ selectedOption: 0 })).status).toBe(200);
@@ -77,6 +84,9 @@ describe('API integration dengan adapter memory', () => {
     const submitted = await agent.post(`/api/attempts/${attemptId}/submit`).send({});
     expect(submitted.status).toBe(200);
     expect(submitted.body.score).toBe(33);
+    expect(submitted.body.rawScore).toBe(1);
+    expect(submitted.body.maxScore).toBe(3);
+    expect(submitted.body.track).toBe('snbt');
     expect(submitted.body.questions[0]).toHaveProperty('correctOption');
     expect(submitted.body.questions[0]).toHaveProperty('solutionSteps');
     const repeated = await agent.post(`/api/attempts/${attemptId}/submit`).send({});
@@ -94,6 +104,49 @@ describe('API integration dengan adapter memory', () => {
 
     expect((await agent.post('/api/auth/logout').send({})).status).toBe(200);
     expect((await agent.get('/api/auth/me')).status).toBe(401);
+  });
+
+  it('menjalankan paket CC BY dengan atribusi, sourceCode, dan scoring weighted tanpa membocorkan kunci', async () => {
+    const agent = request.agent(app);
+    await login(agent);
+    const started = await agent.post('/api/attempts').send({
+      tryoutId: '10000000-0000-4000-8000-000000000005',
+      subtestId: '20000000-0000-4000-8000-000000000019',
+      token: 'CPNS-CCBY-SEED-2026',
+    });
+    expect(started.status).toBe(201);
+    const attemptId = started.body.attemptId as string;
+    const payload = await agent.get(`/api/attempts/${attemptId}/questions`);
+    expect(payload.status).toBe(200);
+    expect(payload.body).toMatchObject({
+      sourceType: 'external-practice',
+      sourceName: 'GodzillaCupu dan kontributor',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      scoringMode: 'weighted',
+    });
+    expect(payload.body.questions.every((question: object) => !Object.hasOwn(question, 'sourceCode'))).toBe(true);
+    expect(JSON.stringify(payload.body)).not.toContain('sourceCode');
+    expect(JSON.stringify(payload.body)).not.toContain('correctOption');
+    expect(JSON.stringify(payload.body)).not.toContain('optionScores');
+    expect(JSON.stringify(payload.body)).not.toContain('solutionSteps');
+
+    const maximumOptions = [2, 4, 1, 3, 0, 4];
+    for (const [index, question] of payload.body.questions.entries()) {
+      const saved = await agent.put(`/api/attempts/${attemptId}/answers/${(question as { id: string }).id}`).send({ selectedOption: maximumOptions[index] });
+      expect(saved.status).toBe(200);
+    }
+    const submitted = await agent.post(`/api/attempts/${attemptId}/submit`).send({});
+    expect(submitted.status).toBe(200);
+    expect(submitted.body).toMatchObject({
+      rawScore: 30,
+      maxScore: 30,
+      score: 100,
+      correctCount: 6,
+      sourceName: 'GodzillaCupu dan kontributor',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    });
+    expect(submitted.body.questions.map((question: { sourceCode: string }) => question.sourceCode)).toEqual(['tkp-017', 'tkp-024', 'tkp-025', 'tkp-027', 'tkp-036', 'tkp-038']);
+    expect(submitted.body.questions.every((question: { optionScores: number[] }) => question.optionScores.filter((score) => score === 5).length === 1)).toBe(true);
   });
 
   it('Tidak mengizinkan pengguna lain membaca, mengubah, atau submit attempt', async () => {
@@ -118,21 +171,52 @@ describe('API integration dengan adapter memory', () => {
     expect((await other.get('/api/attempts')).body.total).toBe(0);
   });
 
-  it('menyediakan filter/pagination soal yang aman dan validasi query', async () => {
+  it('menyediakan filter jalur/tryout/subtes, pagination soal yang aman, dan validasi query', async () => {
     const agent = request.agent(app);
     await login(agent);
-    const page = await agent.get('/api/questions?page=2&pageSize=5');
+    const all = await agent.get('/api/questions?page=1&pageSize=50');
+    expect(all.body.total).toBe(59);
+    const page = await agent.get(`/api/questions?tryoutId=${TRYOUT_ID}&page=2&pageSize=5`);
     expect(page.status).toBe(200);
     expect(page.body).toMatchObject({ total: 9, page: 2, pageSize: 5, totalPages: 2 });
     expect(page.body.items).toHaveLength(4);
     expect(JSON.stringify(page.body)).not.toContain('correctOption');
+    expect(JSON.stringify(page.body)).not.toContain('optionScores');
 
     const filtered = await agent.get(`/api/questions?subtestId=${SUBTEST_ID}&difficulty=Mudah&page=1&pageSize=50`);
     expect(filtered.body.total).toBe(2);
     expect(filtered.body.items.every((item: { subtestId: string; difficulty: string }) => item.subtestId === SUBTEST_ID && item.difficulty === 'Mudah')).toBe(true);
+    const track = await agent.get('/api/questions?track=cpns&page=1&pageSize=50');
+    expect(track.body.total).toBe(27);
+    expect(track.body.items.every((item: { track: string; frameworkYear: number }) => item.track === 'cpns' && item.frameworkYear === 2026)).toBe(true);
+    expect((await agent.get('/api/questions?track=unknown')).status).toBe(400);
     expect((await agent.get('/api/questions?page=0')).status).toBe(400);
     expect((await agent.get('/api/questions?pageSize=51')).status).toBe(400);
     expect((await agent.get('/api/questions?difficulty=Ahli')).status).toBe(400);
+  });
+
+  it('menyajikan kurasi materi dan menyimpan checklist hanya untuk pengguna yang login', async () => {
+    const agent = request.agent(app);
+    expect((await agent.get('/api/learning-resources')).status).toBe(401);
+    await login(agent);
+    const all = await agent.get('/api/learning-resources');
+    expect(all.status).toBe(200);
+    expect(all.body).toHaveLength(18);
+    expect(all.body.every((item: { completed: boolean }) => item.completed === false)).toBe(true);
+    const cpns = await agent.get('/api/learning-resources?track=cpns');
+    expect(cpns.body).toHaveLength(6);
+    expect(cpns.body.every((item: { track: string }) => item.track === 'cpns')).toBe(true);
+    expect(cpns.body.find((item: { id: string }) => item.id === 'cpns-cc-by-twk')).toMatchObject({
+      sourceName: 'GodzillaCupu dan kontributor',
+      resourceType: 'external-practice',
+    });
+    expect((await agent.put('/api/learning-resources/cpns-kepmen-674-2026/progress').send({ completed: true })).status).toBe(200);
+    const updated = await agent.get('/api/learning-resources?track=cpns');
+    expect(updated.body.find((item: { id: string }) => item.id === 'cpns-kepmen-674-2026').completed).toBe(true);
+    expect((await agent.get('/api/dashboard')).body.learningCompleted).toBe(1);
+    expect((await agent.put('/api/learning-resources/not-a-resource/progress').send({ completed: true })).status).toBe(404);
+    expect((await agent.put('/api/learning-resources/cpns-kepmen-674-2026/progress').send({ completed: 'yes' })).status).toBe(400);
+    expect((await agent.get('/api/learning-resources?track=unknown')).status).toBe(400);
   });
 
   it('menyajikan data jurusan resmi dengan filter dan metadata sumber', async () => {

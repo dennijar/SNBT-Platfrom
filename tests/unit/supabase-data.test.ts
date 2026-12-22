@@ -46,14 +46,29 @@ describe('SupabaseDataDriver contract', () => {
   it('meneruskan filter dan pagination bank soal tanpa parameter kunci', async () => {
     const { client, rpc } = mockClient({ items: [], total: 0, page: 2, pageSize: 5, totalPages: 0 });
     const driver = new SupabaseDataDriver(client);
-    await driver.listQuestions({ q: 'tabung', subtestId: SUBTEST_ID, difficulty: 'Sedang', page: 2, pageSize: 5 });
+    await driver.listQuestions({ q: 'tabung', subtestId: SUBTEST_ID, tryoutId: TRYOUT_ID, track: 'snbt', difficulty: 'Sedang', page: 2, pageSize: 5 });
     expect(rpc).toHaveBeenCalledWith('list_questions', {
       p_q: 'tabung',
       p_subtest_id: SUBTEST_ID,
+      p_tryout_id: TRYOUT_ID,
+      p_track: 'snbt',
       p_difficulty: 'Sedang',
       p_page: 2,
       p_page_size: 5,
     });
+  });
+
+  it('meneruskan filter materi dan progres tanpa mempercayai userId dari route', async () => {
+    const { client, rpc } = mockClient([]);
+    const driver = new SupabaseDataDriver(client);
+    await driver.listLearningResources('user-yang-tidak-dipercaya', 'cpns');
+    expect(rpc).toHaveBeenCalledWith('list_learning_resources', { p_track: 'cpns' });
+    await driver.setLearningResourceCompleted('user-yang-tidak-dipercaya', 'cpns-kepmen-674-2026', true);
+    expect(rpc).toHaveBeenCalledWith('set_learning_progress', {
+      p_resource_id: 'cpns-kepmen-674-2026',
+      p_completed: true,
+    });
+    expect(JSON.stringify(rpc.mock.calls)).not.toContain('user-yang-tidak-dipercaya');
   });
 
   it('memetakan error kedaluwarsa RPC menjadi HTTP 409', async () => {

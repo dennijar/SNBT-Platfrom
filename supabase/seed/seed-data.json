@@ -1,154 +1,2010 @@
 {
-  "tryout": {
-    "id": "10000000-0000-4000-8000-000000000001",
-    "title": "Try Out Latihan #1",
-    "description": "Sembilan soal original untuk development, lengkap dengan kunci dan pembahasan. Bukan soal resmi SNBT.",
-    "isPublished": true
-  },
-  "accessToken": {
-    "id": "40000000-0000-4000-8000-000000000001",
-    "token": "SNBT-SEED-2026",
-    "expiresAt": "2027-12-31T23:59:59.000Z",
-    "maxUses": 100
-  },
-  "subtests": [
+  "tryouts": [
     {
-      "id": "20000000-0000-4000-8000-000000000001",
-      "name": "Penalaran Umum",
-      "durationSeconds": 600,
-      "position": 1
+      "id": "10000000-0000-4000-8000-000000000001",
+      "title": "Latihan SNBT 2026 · Fondasi",
+      "description": "Sembilan soal original untuk latihan singkat tiga dari tujuh subtes UTBK 2026: Penalaran Umum, Pengetahuan Kuantitatif, dan Literasi dalam Bahasa Indonesia. Bukan naskah resmi UTBK.",
+      "track": "snbt",
+      "frameworkYear": 2026,
+      "sourceType": "original",
+      "sourceName": "IdeaLearn · soal original",
+      "sourceUrl": null,
+      "referenceName": "Paparan Informasi SNPMB 2026",
+      "referenceUrl": "https://files.snpmb.id/web2026/Paparan%20Informasi%20SNPMB%202026%20untuk%20Peluncuran.pdf",
+      "officialTotalQuestions": 160,
+      "officialDurationSeconds": 11700,
+      "isPublished": true,
+      "accessTokens": [
+        {
+          "id": "40000000-0000-4000-8000-000000000001",
+          "token": "SNBT-SEED-2026",
+          "expiresAt": "2027-12-31T23:59:59.000Z",
+          "maxUses": 100
+        }
+      ],
+      "subtests": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "name": "Penalaran Umum",
+          "durationSeconds": 600,
+          "position": 1,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 30
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "name": "Pengetahuan Kuantitatif",
+          "durationSeconds": 600,
+          "position": 2,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 20
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "name": "Literasi dalam Bahasa Indonesia",
+          "durationSeconds": 600,
+          "position": 3,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 30
+        }
+      ],
+      "questions": [
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "subtestId": "20000000-0000-4000-8000-000000000001",
+          "prompt": "Semua anggota klub A suka membaca. Rina adalah anggota klub A. Kesimpulan yang pasti benar adalah ...",
+          "options": [
+            "Rina suka membaca",
+            "Rina pasti anggota klub lain",
+            "Semua pembaca adalah anggota klub A",
+            "Rina tidak suka membaca"
+          ],
+          "correctOption": 0,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Premis pertama berlaku untuk seluruh anggota klub A.",
+            "Rina termasuk anggota klub A, sehingga sifat suka membaca juga berlaku untuk Rina."
+          ],
+          "tip": "Pada argumen deduktif, kesimpulan berlaku pasti jika premisnya benar.",
+          "position": 1,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000002",
+          "subtestId": "20000000-0000-4000-8000-000000000001",
+          "prompt": "Manakah argumen yang tidak valid?",
+          "options": [
+            "Semua B adalah C. D adalah B. Jadi, D adalah C.",
+            "Jika hujan, jalanan basah. Jalanan basah. Jadi, pasti hujan.",
+            "Tidak ada X yang Y. Z adalah X. Jadi, Z bukan Y.",
+            "Semua P adalah Q. R adalah P. Jadi, R adalah Q."
+          ],
+          "correctOption": 1,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Jalanan dapat basah karena penyiraman atau sebab lain, bukan hanya hujan.",
+            "Menyimpulkan penyebab dari akibatnya merupakan kekeliruan affirming the consequent."
+          ],
+          "tip": "Akibat yang sama dapat memiliki lebih dari satu penyebab.",
+          "position": 2,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000003",
+          "subtestId": "20000000-0000-4000-8000-000000000001",
+          "prompt": "Jika suatu bilangan habis dibagi 6, bilangan itu habis dibagi 3. Bilangan 12 habis dibagi 6. Kesimpulan yang sah adalah ...",
+          "options": [
+            "12 tidak habis dibagi 3",
+            "12 habis dibagi 6 dan 9",
+            "12 habis dibagi 3",
+            "Semua bilangan yang habis dibagi 3 pasti habis dibagi 6"
+          ],
+          "correctOption": 2,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "12 memenuhi syarat pada premis pertama karena habis dibagi 6.",
+            "Pada premis pertama, kondisi habis dibagi 6 mengakibatkan habis dibagi 3.",
+            "Secara langsung, 12 = 3 × 4 sehingga kesimpulan tersebut benar."
+          ],
+          "tip": "Jangan membalik arah implikasi tanpa bukti tambahan.",
+          "position": 3,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000004",
+          "subtestId": "20000000-0000-4000-8000-000000000002",
+          "prompt": "Sebuah tabung memiliki jari-jari 7 m dan tinggi 2 m. Berapa volume air jika tabung diisi 3/4 dari kapasitasnya? Gunakan π = 22/7.",
+          "options": [
+            "115,5 m³",
+            "308 m³",
+            "231 m³",
+            "154 m³",
+            "462 m³"
+          ],
+          "correctOption": 2,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Volume penuh = πr²t = (22/7) × 7² × 2 = 308 m³.",
+            "Volume air = 3/4 × 308 = 231 m³."
+          ],
+          "tip": "Hitung kapasitas penuh terlebih dahulu, lalu kalikan dengan bagian yang diisi.",
+          "position": 1,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000005",
+          "subtestId": "20000000-0000-4000-8000-000000000002",
+          "prompt": "Harga sebuah buku adalah Rp80.000,00. Jika buku tersebut didiskon 25%, harga setelah diskon adalah ...",
+          "options": [
+            "Rp20.000,00",
+            "Rp55.000,00",
+            "Rp60.000,00",
+            "Rp65.000,00",
+            "Rp75.000,00"
+          ],
+          "correctOption": 2,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Besar diskon = 25% × Rp80.000,00 = Rp20.000,00.",
+            "Harga akhir = Rp80.000,00 − Rp20.000,00 = Rp60.000,00."
+          ],
+          "tip": "Harga setelah diskon 25% sama dengan 75% harga awal.",
+          "position": 2,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000006",
+          "subtestId": "20000000-0000-4000-8000-000000000002",
+          "prompt": "Rata-rata empat bilangan adalah 15. Tiga di antaranya adalah 12, 15, dan 18. Bilangan keempatnya adalah ...",
+          "options": [
+            "12",
+            "15",
+            "18",
+            "20"
+          ],
+          "correctOption": 1,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Jumlah keempat bilangan = 4 × 15 = 60.",
+            "Jumlah tiga bilangan yang diketahui = 12 + 15 + 18 = 45.",
+            "Bilangan keempat = 60 − 45 = 15."
+          ],
+          "tip": "Ubah rata-rata menjadi jumlah total sebelum mencari data yang hilang.",
+          "position": 3,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000007",
+          "subtestId": "20000000-0000-4000-8000-000000000003",
+          "prompt": "Perpustakaan sekolah tidak hanya menyediakan buku pelajaran. Tempat ini juga menjadi ruang diskusi, pencarian referensi, dan kegiatan literasi. Dengan demikian, perpustakaan berperan sebagai pusat belajar yang mendukung berbagai kebutuhan siswa. Gagasan utama paragraf tersebut adalah ...",
+          "options": [
+            "Perpustakaan berperan sebagai pusat belajar untuk berbagai kebutuhan siswa",
+            "Buku pelajaran adalah satu-satunya koleksi perpustakaan",
+            "Diskusi siswa harus selalu dilakukan di perpustakaan",
+            "Kegiatan literasi hanya bermanfaat bagi sebagian siswa"
+          ],
+          "correctOption": 0,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Kalimat pertama menyebutkan fungsi perpustakaan yang beragam.",
+            "Kalimat terakhir merangkum peran tersebut sebagai pusat belajar bagi berbagai kebutuhan siswa."
+          ],
+          "tip": "Gagasan utama mencakup seluruh paragraf, bukan hanya satu rincian.",
+          "position": 1,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000008",
+          "subtestId": "20000000-0000-4000-8000-000000000003",
+          "prompt": "Pilih kata penghubung yang tepat: “Kita harus menjaga kebersihan lingkungan. ____, sampah yang menumpuk dapat menimbulkan penyakit.”",
+          "options": [
+            "Sebaliknya",
+            "Dengan demikian",
+            "Selain itu",
+            "Contohnya"
+          ],
+          "correctOption": 0,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Kalimat pertama berisi ajakan menjaga kebersihan.",
+            "Kalimat kedua menyajikan kondisi berlawanan ketika sampah menumpuk.",
+            "Kata ‘Sebaliknya’ menandai pertentangan antara kedua kondisi tersebut."
+          ],
+          "tip": "Tentukan hubungan makna antar-kalimat sebelum memilih konjungsi.",
+          "position": 2,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000009",
+          "subtestId": "20000000-0000-4000-8000-000000000003",
+          "prompt": "Dalam kalimat “Ilmu yang dipelajari dengan sungguh-sungguh akan meresap dalam pikiran”, kata ‘meresap’ bermakna ...",
+          "options": [
+            "masuk dan dipahami secara mendalam",
+            "hilang tanpa bekas",
+            "berpindah ke tempat lain",
+            "dicetak menjadi buku"
+          ],
+          "correctOption": 0,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Kata ‘meresap’ digunakan secara kiasan untuk ilmu.",
+            "Konteks ‘dipelajari dengan sungguh-sungguh’ menunjukkan ilmu masuk dan dipahami secara mendalam."
+          ],
+          "tip": "Arti kata kiasan ditentukan oleh konteks kalimatnya.",
+          "position": 3,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": null
+        }
+      ],
+      "licenseNote": "Soal latihan original IdeaLearn; bukan naskah resmi, bukan soal tahun berjalan, dan bukan bank soal yang divalidasi penyelenggara.",
+      "licenseUrl": null
     },
     {
-      "id": "20000000-0000-4000-8000-000000000002",
-      "name": "Pengetahuan Kuantitatif",
-      "durationSeconds": 600,
-      "position": 2
+      "id": "10000000-0000-4000-8000-000000000002",
+      "title": "Latihan SKD CPNS 2026 · Paket Singkat",
+      "description": "Sembilan soal original: TWK, TIU, dan TKP berbobot. Timer paket adalah 5 menit per subtes, bukan simulasi 100 menit resmi.",
+      "track": "cpns",
+      "frameworkYear": 2026,
+      "sourceType": "original",
+      "sourceName": "IdeaLearn · soal original",
+      "sourceUrl": null,
+      "referenceName": "Kepmen PANRB 674/2026",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+      "officialTotalQuestions": 110,
+      "officialDurationSeconds": 6000,
+      "isPublished": true,
+      "accessTokens": [
+        {
+          "id": "40000000-0000-4000-8000-000000000002",
+          "token": "CPNS-SEED-2026",
+          "expiresAt": "2027-12-31T23:59:59.000Z",
+          "maxUses": 100
+        }
+      ],
+      "subtests": [
+        {
+          "id": "20000000-0000-4000-8000-000000000004",
+          "name": "TWK · Wawasan Kebangsaan",
+          "durationSeconds": 300,
+          "position": 1,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 30
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000005",
+          "name": "TIU · Intelegensia Umum",
+          "durationSeconds": 300,
+          "position": 2,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 35
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000006",
+          "name": "TKP · Karakteristik Pribadi",
+          "durationSeconds": 300,
+          "position": 3,
+          "scoringMode": "weighted",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 45
+        }
+      ],
+      "questions": [
+        {
+          "id": "30000000-0000-4000-8000-000000000010",
+          "subtestId": "20000000-0000-4000-8000-000000000004",
+          "prompt": "Sebuah komunitas lintas daerah mengadakan kerja bakti tanpa membeda-bedakan suku dan agama. Nilai Pancasila yang paling langsung dipraktikkan adalah ...",
+          "options": [
+            "Ketuhanan yang Maha Esa",
+            "Kemanusiaan yang adil dan beradab",
+            "Persatuan Indonesia",
+            "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan"
+          ],
+          "correctOption": 2,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Kerja bakti lintas latar belakang menunjukkan upaya menjaga persatuan.",
+            "Sila Persatuan Indonesia menekankan kesatuan di tengah keberagaman."
+          ],
+          "tip": "Hubungkan tindakan pada contoh dengan nilai, bukan sekadar menghafal urutan sila.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000011",
+          "subtestId": "20000000-0000-4000-8000-000000000004",
+          "prompt": "Seorang pegawai menemukan instruksi lisan yang bertentangan dengan peraturan tertulis. Sikap yang paling sesuai dengan prinsip negara hukum adalah ...",
+          "options": [
+            "Mengikuti instruksi karena selalu lebih kuat daripada peraturan",
+            "Meminta klarifikasi dan berpedoman pada peraturan yang berlaku",
+            "Menyebarkan instruksi tanpa memeriksa",
+            "Mengubah peraturan sendiri sesuai keinginan"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Instruksi lisan perlu diklarifikasi ketika bertentangan dengan aturan.",
+            "Prinsip negara hukum menempatkan peraturan yang sah sebagai pedoman."
+          ],
+          "tip": "Jangan menganggap senioritas dapat menggantikan dasar hukum.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000012",
+          "subtestId": "20000000-0000-4000-8000-000000000004",
+          "prompt": "Makna semboyan Bhinneka Tunggal Ika dalam kehidupan bermasyarakat adalah ...",
+          "options": [
+            "Menyeragamkan seluruh kebudayaan",
+            "Mengakui keberagaman sekaligus menjaga kesatuan",
+            "Memisahkan kelompok berdasarkan daerah",
+            "Mengutamakan satu golongan saja"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Bhinneka berarti beragam dan tunggal ika berarti satu juga.",
+            "Semboyan tersebut menegaskan persatuan dalam keberagaman."
+          ],
+          "tip": "Pilih makna yang memadukan keberagaman dan persatuan.",
+          "position": 3,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000013",
+          "subtestId": "20000000-0000-4000-8000-000000000005",
+          "prompt": "Analogi yang paling tepat untuk “dokter : pasien” adalah ...",
+          "options": [
+            "guru : murid",
+            " hakim : hakim",
+            "buku : penulis",
+            "hujan : payung"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Dokter memberikan layanan kepada pasien.",
+            "Guru memberikan layanan pembelajaran kepada murid; hubungan pelayanan keduanya sejajar."
+          ],
+          "tip": "Tentukan hubungan antarkata sebelum membandingkan pilihan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000014",
+          "subtestId": "20000000-0000-4000-8000-000000000005",
+          "prompt": "Enam pekerja menyelesaikan suatu pekerjaan dalam 12 hari. Dengan produktivitas yang sama, berapa hari yang dibutuhkan 8 pekerja?",
+          "options": [
+            "6 hari",
+            "8 hari",
+            "9 hari",
+            "10 hari"
+          ],
+          "correctOption": 2,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Total pekerjaan = 6 × 12 = 72 satuan pekerja-hari.",
+            "Waktu untuk 8 pekerja = 72 ÷ 8 = 9 hari."
+          ],
+          "tip": "Gunakan hubungan berbanding terbalik antara jumlah pekerja dan waktu.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000015",
+          "subtestId": "20000000-0000-4000-8000-000000000005",
+          "prompt": "Semua peserta yang membawa kartu dapat masuk ruang A. Budi dapat masuk ruang A. Kesimpulan yang pasti adalah ...",
+          "options": [
+            "Budi pasti membawa kartu",
+            "Budi mungkin masuk melalui cara lain yang diizinkan",
+            "Semua orang yang membawa kartu adalah Budi",
+            "Budi tidak membawa kartu"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Sulit",
+          "solutionSteps": [
+            "Premis hanya menyatakan syarat cukup, bukan satu-satunya cara masuk.",
+            "Karena itu, kepemilikan kartu oleh Budi tidak dapat dipastikan dari informasi tersebut."
+          ],
+          "tip": "Waspadai pembalikan implikasi dan generalisasi berlebihan.",
+          "position": 3,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000016",
+          "subtestId": "20000000-0000-4000-8000-000000000006",
+          "prompt": "Seorang warga datang dengan dokumen yang belum lengkap. Respons pelayanan publik yang paling tepat adalah ...",
+          "options": [
+            "Menolak tanpa penjelasan",
+            "Memarahi warga agar lebih teliti",
+            "Menjelaskan kekurangan dan langkah pengurusan dengan sopan",
+            "Meminta imbalan agar proses dipercepat",
+            "Mengalihkan warga ke petugas lain tanpa informasi"
+          ],
+          "correctOption": 2,
+          "optionScores": [
+            1,
+            1,
+            5,
+            1,
+            2
+          ],
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Identifikasi kebutuhan warga dan berikan informasi yang dapat ditindaklanjuti.",
+            "Pelayanan yang sopan dan jelas lebih sesuai daripada menolak atau meminta imbalan."
+          ],
+          "tip": "Bobot latihan menilai kejelasan, empati, dan kepatuhan prosedur.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000017",
+          "subtestId": "20000000-0000-4000-8000-000000000006",
+          "prompt": "Tim Anda menemukan kesalahan data menjelang tenggat laporan. Tindakan yang paling profesional adalah ...",
+          "options": [
+            "Menyembunyikan kesalahan agar laporan terlihat sempurna",
+            "Menyalahkan anggota tim di forum terbuka",
+            "Memeriksa ulang, memperbaiki, dan melaporkan secara transparan",
+            "Menunda laporan tanpa memberi tahu",
+            "Menghapus seluruh data agar tidak ada jejak"
+          ],
+          "correctOption": 2,
+          "optionScores": [
+            1,
+            1,
+            5,
+            2,
+            1
+          ],
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Kesalahan perlu diverifikasi sebelum laporan disampaikan.",
+            "Perbaikan dan komunikasi transparan menjaga akuntabilitas tim."
+          ],
+          "tip": "Pilih tindakan yang menjaga kualitas sekaligus kepercayaan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000018",
+          "subtestId": "20000000-0000-4000-8000-000000000006",
+          "prompt": "Rekan kerja dari budaya berbeda kesulitan memahami istilah dalam rapat. Sikap yang paling mendukung kerja sama adalah ...",
+          "options": [
+            "Menertawakan cara bicaranya",
+            "Menggunakan istilah yang sama tanpa penjelasan",
+            "Meminta rekan tersebut berhenti berbicara",
+            "Menjelaskan dengan bahasa sederhana dan memeriksa pemahaman",
+            "Menghindari semua diskusi bersama"
+          ],
+          "correctOption": 3,
+          "optionScores": [
+            1,
+            2,
+            1,
+            5,
+            1
+          ],
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Perbedaan latar belakang dapat memengaruhi pemahaman istilah.",
+            "Penjelasan sederhana dan umpan balik membantu partisipasi setara."
+          ],
+          "tip": "Komunikasi inklusif lebih penting daripada sekadar berbicara cepat.",
+          "position": 3,
+          "isActive": true,
+          "sourceCode": null
+        }
+      ],
+      "licenseNote": "Soal latihan original IdeaLearn; bukan naskah resmi, bukan soal tahun berjalan, dan bukan bank soal yang divalidasi penyelenggara.",
+      "licenseUrl": null
     },
     {
-      "id": "20000000-0000-4000-8000-000000000003",
-      "name": "Literasi Bahasa Indonesia",
-      "durationSeconds": 600,
-      "position": 3
+      "id": "10000000-0000-4000-8000-000000000003",
+      "title": "Latihan SKD Kedinasan 2026 · Paket Singkat",
+      "description": "Sembilan soal original untuk TWK, TIU, dan TKP Sekolah Kedinasan. Ketentuan instansi dan seleksi lanjutan tetap mengikuti pengumuman masing-masing.",
+      "track": "kedinasan",
+      "frameworkYear": 2026,
+      "sourceType": "original",
+      "sourceName": "IdeaLearn · soal original",
+      "sourceUrl": null,
+      "referenceName": "Kepmen PANRB 406/2026",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb406.pdf",
+      "officialTotalQuestions": 110,
+      "officialDurationSeconds": 6000,
+      "isPublished": true,
+      "accessTokens": [
+        {
+          "id": "40000000-0000-4000-8000-000000000003",
+          "token": "KEDINASAN-SEED-2026",
+          "expiresAt": "2027-12-31T23:59:59.000Z",
+          "maxUses": 100
+        }
+      ],
+      "subtests": [
+        {
+          "id": "20000000-0000-4000-8000-000000000007",
+          "name": "TWK · Wawasan Kebangsaan",
+          "durationSeconds": 300,
+          "position": 1,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 30
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000008",
+          "name": "TIU · Intelegensia Umum",
+          "durationSeconds": 300,
+          "position": 2,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 35
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000009",
+          "name": "TKP · Karakteristik Pribadi",
+          "durationSeconds": 300,
+          "position": 3,
+          "scoringMode": "weighted",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 45
+        }
+      ],
+      "questions": [
+        {
+          "id": "30000000-0000-4000-8000-000000000019",
+          "subtestId": "20000000-0000-4000-8000-000000000007",
+          "prompt": "Upaya menjaga keutuhan Negara Kesatuan Republik Indonesia dapat dilakukan dengan ...",
+          "options": [
+            "Mengabaikan perbedaan pendapat",
+            "Menumbuhkan kerja sama dan menghormati hukum",
+            "Membuat kelompok eksklusif",
+            "Menolak semua kegiatan bersama"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "NKRI dijaga melalui partisipasi warga dan penghormatan terhadap hukum.",
+            "Kerja sama lintas kelompok memperkuat keutuhan negara."
+          ],
+          "tip": "Pilih tindakan konkret yang memperkuat persatuan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000020",
+          "subtestId": "20000000-0000-4000-8000-000000000007",
+          "prompt": "Seorang calon praja melihat teman menyontek saat latihan. Sikap yang mencerminkan integritas adalah ...",
+          "options": [
+            "Ikut menyontek agar nilainya sama",
+            "Membiarkan karena bukan urusannya",
+            "Menolak menyontek dan mengingatkan dengan cara yang tidak mempermalukan",
+            "Melaporkan di media sosial sebelum klarifikasi",
+            "Mengancam teman tersebut"
+          ],
+          "correctOption": 2,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Integritas berarti berpegang pada kejujuran meskipun ada tekanan.",
+            "Peringatan yang santun dapat mencegah pelanggaran tanpa merendahkan."
+          ],
+          "tip": "Integritas diuji ketika pilihan jujur terasa tidak nyaman.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000021",
+          "subtestId": "20000000-0000-4000-8000-000000000007",
+          "prompt": "Penggunaan bahasa Indonesia yang baik dalam pengumuman resmi terutama bertujuan agar ...",
+          "options": [
+            "Pesan menjadi panjang dan rumit",
+            "Pesan mudah dipahami dan tidak menimbulkan tafsir ganda",
+            "Hanya kalangan tertentu yang mengerti",
+            "Gaya bahasa lebih penting daripada isi"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Pengumuman resmi membutuhkan kejelasan informasi.",
+            "Bahasa yang baik dan benar membantu mencegah salah tafsir."
+          ],
+          "tip": "Utamakan kejelasan, ketepatan, dan konteks pembaca.",
+          "position": 3,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000022",
+          "subtestId": "20000000-0000-4000-8000-000000000008",
+          "prompt": "Deret 3, 6, 12, 24, ... memiliki pola penggandaan. Angka berikutnya adalah ...",
+          "options": [
+            "30",
+            "36",
+            "42",
+            "48"
+          ],
+          "correctOption": 3,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Setiap suku dikalikan 2 dari suku sebelumnya.",
+            "24 × 2 = 48."
+          ],
+          "tip": "Periksa selisih atau rasio antar-suku secara berurutan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000023",
+          "subtestId": "20000000-0000-4000-8000-000000000008",
+          "prompt": "Perbandingan jumlah buku A dan B adalah 2:3. Jika selisihnya 12 buku, jumlah seluruh buku adalah ...",
+          "options": [
+            "30",
+            "48",
+            "60",
+            "72"
+          ],
+          "correctOption": 2,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Selisih rasio 3 − 2 = 1 bagian setara 12 buku.",
+            "Total 2 + 3 = 5 bagian, sehingga 5 × 12 = 60 buku."
+          ],
+          "tip": "Ubah selisih menjadi nilai satu bagian, lalu kalikan dengan total bagian.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000024",
+          "subtestId": "20000000-0000-4000-8000-000000000008",
+          "prompt": "Jika semua A adalah B dan sebagian B adalah C, pernyataan yang pasti benar adalah ...",
+          "options": [
+            "Semua A adalah C",
+            "Sebagian A pasti C",
+            "Semua C adalah B",
+            "Semua A adalah B"
+          ],
+          "correctOption": 3,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Premis pertama langsung menyatakan seluruh A termasuk B.",
+            "Hubungan sebagian B dengan C tidak dapat dipindahkan pasti kepada seluruh A."
+          ],
+          "tip": "Bedakan informasi pasti dan kemungkinan dalam silogisme.",
+          "position": 3,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000025",
+          "subtestId": "20000000-0000-4000-8000-000000000009",
+          "prompt": "Antrean layanan sedang panjang dan seorang lansia tampak kebingungan. Respons yang paling tepat adalah ...",
+          "options": [
+            "Membiarkan agar tidak dianggap istimewa",
+            "Membantu dengan sopan sesuai prosedur dan tetap menjaga keadilan antrean",
+            "Meminta lansia pulang",
+            "Memotong antrean tanpa penjelasan",
+            "Menyuruh petugas lain menangani tanpa koordinasi"
+          ],
+          "correctOption": 1,
+          "optionScores": [
+            2,
+            5,
+            1,
+            1,
+            1
+          ],
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Kebutuhan khusus perlu direspons dengan empati.",
+            "Bantuan tetap mengikuti prosedur agar pelayanan adil bagi semua."
+          ],
+          "tip": "Pelayanan publik memadukan empati dan keadilan prosedur.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000026",
+          "subtestId": "20000000-0000-4000-8000-000000000009",
+          "prompt": "Anda mendapat tugas lintas unit dengan informasi yang belum lengkap. Langkah jejaring kerja yang paling efektif adalah ...",
+          "options": [
+            "Bekerja sendiri tanpa koordinasi",
+            "Menunggu semua informasi tanpa bertanya",
+            "Menghubungi pihak terkait untuk mengonfirmasi kebutuhan dan pembagian peran",
+            "Menyalahkan unit lain",
+            "Menyebarkan informasi yang belum pasti"
+          ],
+          "correctOption": 2,
+          "optionScores": [
+            1,
+            2,
+            5,
+            1,
+            1
+          ],
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Informasi yang belum lengkap perlu dikonfirmasi kepada sumber terkait.",
+            "Kesepakatan peran membantu kolaborasi lintas unit."
+          ],
+          "tip": "Jejaring kerja yang baik dimulai dari komunikasi yang jelas.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000027",
+          "subtestId": "20000000-0000-4000-8000-000000000009",
+          "prompt": "Aplikasi baru membuat pekerjaan lebih lambat pada minggu pertama. Sikap profesional yang paling tepat adalah ...",
+          "options": [
+            "Menolak semua perubahan",
+            "Mencatat kendala, mempelajari fitur, dan memberi masukan berbasis data",
+            "Menggunakan aplikasi hanya saat diawasi",
+            "Menyalahkan pengguna lain",
+            "Mematikan seluruh sistem tanpa koordinasi"
+          ],
+          "correctOption": 1,
+          "optionScores": [
+            1,
+            5,
+            1,
+            1,
+            1
+          ],
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Perubahan teknologi perlu dievaluasi melalui penggunaan dan data.",
+            "Masukan konkret membantu perbaikan tanpa menghentikan layanan."
+          ],
+          "tip": "Profesionalisme mencakup kemampuan belajar dan beradaptasi.",
+          "position": 3,
+          "isActive": true,
+          "sourceCode": null
+        }
+      ],
+      "licenseNote": "Soal latihan original IdeaLearn; bukan naskah resmi, bukan soal tahun berjalan, dan bukan bank soal yang divalidasi penyelenggara.",
+      "licenseUrl": null
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "title": "Latihan SNBT 2027 · Tujuh Subtes",
+      "description": "Empat belas soal original yang memetakan tujuh subtes UTBK 2027. Ini latihan singkat, bukan simulasi 160 butir/195 menit dan bukan skor IRT.",
+      "track": "snbt",
+      "frameworkYear": 2027,
+      "sourceType": "original",
+      "sourceName": "IdeaLearn · soal original",
+      "sourceUrl": null,
+      "referenceName": "Informasi SNPMB 2027",
+      "referenceUrl": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf",
+      "officialTotalQuestions": 160,
+      "officialDurationSeconds": 11700,
+      "isPublished": true,
+      "accessTokens": [
+        {
+          "id": "40000000-0000-4000-8000-000000000004",
+          "token": "SNBT-SEED-2027",
+          "expiresAt": "2027-12-31T23:59:59.000Z",
+          "maxUses": 100
+        }
+      ],
+      "subtests": [
+        {
+          "id": "20000000-0000-4000-8000-000000000010",
+          "name": "Penalaran Umum",
+          "durationSeconds": 300,
+          "position": 1,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 30
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000011",
+          "name": "Pengetahuan dan Pemahaman Umum",
+          "durationSeconds": 300,
+          "position": 2,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 20
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000012",
+          "name": "Pemahaman Bacaan dan Menulis",
+          "durationSeconds": 300,
+          "position": 3,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 20
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000013",
+          "name": "Pengetahuan Kuantitatif",
+          "durationSeconds": 300,
+          "position": 4,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 20
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000014",
+          "name": "Literasi Ilmu Pengetahuan",
+          "durationSeconds": 300,
+          "position": 5,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 30
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000015",
+          "name": "Literasi Bahasa Inggris",
+          "durationSeconds": 300,
+          "position": 6,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 20
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000016",
+          "name": "Penalaran Matematika",
+          "durationSeconds": 300,
+          "position": 7,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 1,
+          "officialQuestionCount": 20
+        }
+      ],
+      "questions": [
+        {
+          "id": "30000000-0000-4000-8000-000000000028",
+          "subtestId": "20000000-0000-4000-8000-000000000010",
+          "prompt": "Semua tumbuhan yang dirawat rutin membutuhkan air. Tanaman di ruang B dirawat rutin. Kesimpulan yang pasti adalah ...",
+          "options": [
+            "Tanaman di ruang B membutuhkan air",
+            "Semua tanaman berada di ruang B",
+            "Tanaman di ruang B tidak membutuhkan air",
+            "Semua yang membutuhkan air berada di ruang B"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Premis berlaku untuk seluruh tumbuhan yang dirawat rutin.",
+            "Tanaman di ruang B termasuk kelompok tersebut."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000029",
+          "subtestId": "20000000-0000-4000-8000-000000000010",
+          "prompt": "Manakah pernyataan yang memperlemah klaim “semua metode belajar daring selalu lebih efektif”?",
+          "options": [
+            "Sebuah studi menemukan hasil sama pada dua metode",
+            "Semua siswa memakai perangkat sama",
+            "Metode daring selalu menyenangkan",
+            "Tidak ada data tentang metode daring"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Klaim menggunakan kata selalu sehingga satu counterexample relevan dapat melemahkannya.",
+            "Hasil yang sama pada dua metode bertentangan dengan klaim selalu lebih efektif."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000030",
+          "subtestId": "20000000-0000-4000-8000-000000000011",
+          "prompt": "Sebuah kota menambah taman dan jalur pejalan kaki. Dampak yang paling mungkin terhadap warga adalah ...",
+          "options": [
+            "Ruang interaksi dan aktivitas luar ruang bertambah",
+            "Semua polusi pasti hilang",
+            "Kebutuhan transportasi pasti berhenti",
+            "Semua warga wajib pindah"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Penambahan taman dan jalur pejalan kaki menyediakan ruang aktivitas.",
+            "Dampak lain yang bersifat absolut tidak didukung informasi."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000031",
+          "subtestId": "20000000-0000-4000-8000-000000000011",
+          "prompt": "Jika sebuah kebijakan ditetapkan tanpa data kebutuhan warga, risiko utamanya adalah ...",
+          "options": [
+            "Kebijakan mungkin tidak tepat sasaran",
+            "Data menjadi tidak diperlukan",
+            "Semua warga pasti setuju",
+            "Biaya pasti menjadi nol"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Kebijakan tanpa data kebutuhan berisiko tidak menjawab masalah sebenarnya.",
+            "Partisipasi dan data membantu ketepatan sasaran."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000032",
+          "subtestId": "20000000-0000-4000-8000-000000000012",
+          "prompt": "“Perpustakaan digital memudahkan akses buku. Namun, tidak semua siswa memiliki perangkat dan koneksi yang stabil.” Gagasan utama kutipan tersebut adalah ...",
+          "options": [
+            "Akses digital memiliki manfaat sekaligus kendala",
+            "Semua siswa memiliki perangkat",
+            "Buku cetak tidak lagi diperlukan",
+            "Koneksi internet selalu stabil"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Kalimat pertama menyampaikan manfaat, sedangkan kalimat berikutnya menyampaikan kendala.",
+            "Gagasan utama harus mencakup kedua sisi informasi."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000033",
+          "subtestId": "20000000-0000-4000-8000-000000000012",
+          "prompt": "Pilih kalimat yang paling efektif.",
+          "options": [
+            "Karena hujan deras, maka kegiatan outdoor dibatalkan.",
+            "Hujan deras sehingga kegiatan outdoor dibatalkan.",
+            "Kegiatan outdoor dibatalkan karena hujan deras.",
+            "Karena kegiatan outdoor dibatalkan hujan deras."
+          ],
+          "correctOption": 2,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Kalimat efektif memiliki struktur yang jelas dan tidak berlebihan.",
+            "Pilihan “Kegiatan outdoor dibatalkan karena hujan deras” paling ringkas dan gramatikal."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000034",
+          "subtestId": "20000000-0000-4000-8000-000000000013",
+          "prompt": "Jika 3x + 6 = 24, nilai x adalah ...",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "correctOption": 2,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Kurangi kedua ruas dengan 6 menjadi 3x = 18.",
+            "Bagi kedua ruas dengan 3 sehingga x = 6."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000035",
+          "subtestId": "20000000-0000-4000-8000-000000000013",
+          "prompt": "Sebuah tas seharga Rp200.000 didiskon 15%. Harga setelah diskon adalah ...",
+          "options": [
+            "Rp150.000",
+            "Rp170.000",
+            "Rp180.000",
+            "Rp185.000"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Diskon = 15% × 200.000 = 30.000.",
+            "Harga akhir = 200.000 − 30.000 = 170.000."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000036",
+          "subtestId": "20000000-0000-4000-8000-000000000014",
+          "prompt": "Dalam percobaan, suhu air dinaikkan dan waktu pelarutan gula dicatat lebih singkat. Kesimpulan yang paling hati-hati adalah ...",
+          "options": [
+            "Suhu mungkin memengaruhi kecepatan pelarutan dalam percobaan ini",
+            "Suhu selalu mempercepat semua reaksi",
+            "Gula tidak pernah larut",
+            "Waktu tidak berkaitan dengan suhu"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Data percobaan menunjukkan hubungan pada kondisi yang diuji.",
+            "Kesimpulan ilmiah harus dibatasi pada bukti dan konteks percobaan."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000037",
+          "subtestId": "20000000-0000-4000-8000-000000000014",
+          "prompt": "Sebuah grafik menunjukkan jumlah bakteri meningkat lalu stabil. Tahap stabil tersebut paling tepat dibaca sebagai ...",
+          "options": [
+            "Jumlah bakteri tidak lagi berubah secara berarti pada interval tersebut",
+            "Semua bakteri pasti mati",
+            "Grafik pasti salah",
+            "Bakteri berubah menjadi tumbuhan"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Bagian datar grafik menunjukkan perubahan yang kecil atau tidak berarti.",
+            "Jangan menambahkan klaim di luar informasi grafik."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000038",
+          "subtestId": "20000000-0000-4000-8000-000000000015",
+          "prompt": "Read: “The library opens early on Mondays so students can prepare for the week.” Why does the library open early?",
+          "options": [
+            "To help students prepare for the week",
+            "To close before noon",
+            "To sell more books",
+            "To cancel all classes"
+          ],
+          "correctOption": 0,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "The phrase “so students can prepare” states the purpose.",
+            "The other options are not supported by the sentence."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000039",
+          "subtestId": "20000000-0000-4000-8000-000000000015",
+          "prompt": "Choose the word closest in meaning to “rapid” in “a rapid increase”.",
+          "options": [
+            "slow",
+            "quick",
+            "small",
+            "late"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "“Rapid” describes something happening quickly.",
+            "“Quick” is the closest synonym in this context."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000040",
+          "subtestId": "20000000-0000-4000-8000-000000000016",
+          "prompt": "Sebuah persegi memiliki keliling 36 cm. Luasnya adalah ...",
+          "options": [
+            "64 cm²",
+            "81 cm²",
+            "100 cm²",
+            "144 cm²"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Sisi = keliling ÷ 4 = 36 ÷ 4 = 9 cm.",
+            "Luas = sisi × sisi = 9 × 9 = 81 cm²."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 1,
+          "isActive": true,
+          "sourceCode": null
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000041",
+          "subtestId": "20000000-0000-4000-8000-000000000016",
+          "prompt": "Dalam satu kelas, 60% siswa memilih membaca dan sisanya memilih menggambar. Jika ada 25 siswa, berapa banyak yang memilih menggambar?",
+          "options": [
+            "8",
+            "10",
+            "12",
+            "15"
+          ],
+          "correctOption": 1,
+          "optionScores": null,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Persentase menggambar = 100% − 60% = 40%.",
+            "40% × 25 = 10 siswa."
+          ],
+          "tip": "Baca informasi dan batasi kesimpulan pada bukti yang diberikan.",
+          "position": 2,
+          "isActive": true,
+          "sourceCode": null
+        }
+      ],
+      "licenseNote": "Soal latihan original IdeaLearn; bukan naskah resmi, bukan soal tahun berjalan, dan bukan bank soal yang divalidasi penyelenggara.",
+      "licenseUrl": null
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "title": "Latihan SKD CPNS 2026 · Kurasi Eksternal CC BY",
+      "description": "Delapan belas soal kontributor eksternal berlisensi CC BY 4.0 yang dikurasi untuk TWK, TIU, dan TKP. Bukan naskah resmi CPNS 2026, bukan bocoran, dan bukan klaim bahwa soal berasal dari ujian tahun tersebut.",
+      "track": "cpns",
+      "frameworkYear": 2026,
+      "sourceType": "external-practice",
+      "sourceName": "GodzillaCupu dan kontributor",
+      "sourceUrl": "https://github.com/GodzillaCupu/latihan-seleksi-kerja/tree/01459b43626a3cc93b81797253c4f0685a2c4334/packages/db/seed-data",
+      "licenseNote": "CC BY 4.0 · © 2026 GodzillaCupu dan kontributor. IdeaLearn memilih 18 soal, menambahkan label kesulitan, dan memutar urutan opsi; prompt, opsi, kunci semantik, pembahasan, dan bobot dipertahankan. Kode sumber tiap soal ditautkan ke snapshot lokal. Bukan soal resmi.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "referenceName": "Kepmen PANRB 674/2026",
+      "referenceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+      "officialTotalQuestions": 110,
+      "officialDurationSeconds": 6000,
+      "isPublished": true,
+      "accessTokens": [
+        {
+          "id": "40000000-0000-4000-8000-000000000005",
+          "token": "CPNS-CCBY-SEED-2026",
+          "expiresAt": "2027-12-31T23:59:59.000Z",
+          "maxUses": 100
+        }
+      ],
+      "subtests": [
+        {
+          "id": "20000000-0000-4000-8000-000000000017",
+          "name": "TWK · Wawasan Kebangsaan",
+          "durationSeconds": 360,
+          "position": 1,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 30
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000018",
+          "name": "TIU · Intelegensia Umum",
+          "durationSeconds": 360,
+          "position": 2,
+          "scoringMode": "binary",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 35
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000019",
+          "name": "TKP · Karakteristik Pribadi",
+          "durationSeconds": 360,
+          "position": 3,
+          "scoringMode": "weighted",
+          "pointsPerQuestion": 5,
+          "officialQuestionCount": 45
+        }
+      ],
+      "questions": [
+        {
+          "id": "30000000-0000-4000-8000-000000000042",
+          "subtestId": "20000000-0000-4000-8000-000000000017",
+          "prompt": "Ketua Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia (BPUPKI) adalah ...",
+          "options": [
+            "Ir. Soekarno",
+            "Drs. Mohammad Hatta",
+            "dr. K.R.T. Radjiman Wedyodiningrat",
+            "Mr. Soepomo",
+            "Mr. Muhammad Yamin"
+          ],
+          "correctOption": 2,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "BPUPKI diketuai dr. K.R.T. Radjiman Wedyodiningrat. Soekarno kemudian menjadi ketua PPKI, dengan Mohammad Hatta sebagai wakil."
+          ],
+          "tip": null,
+          "position": 1,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "twk-001"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000043",
+          "subtestId": "20000000-0000-4000-8000-000000000017",
+          "prompt": "Istilah \"Pancasila\" sebagai nama dasar negara pertama kali dikemukakan oleh Ir. Soekarno dalam sidang BPUPKI pada tanggal ...",
+          "options": [
+            "22 Juni 1945",
+            "18 Agustus 1945",
+            "29 Mei 1945",
+            "31 Mei 1945",
+            "1 Juni 1945"
+          ],
+          "correctOption": 4,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Pidato Soekarno 1 Juni 1945 memperkenalkan istilah Pancasila. Tanggal ini ditetapkan sebagai Hari Lahir Pancasila (Keppres 24/2016)."
+          ],
+          "tip": null,
+          "position": 2,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "twk-002"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000044",
+          "subtestId": "20000000-0000-4000-8000-000000000017",
+          "prompt": "Semboyan \"Bhinneka Tunggal Ika\" berasal dari kitab ...",
+          "options": [
+            "Negarakertagama karya Mpu Prapanca",
+            "Sutasoma karya Mpu Tantular",
+            "Arjunawiwaha karya Mpu Kanwa",
+            "Pararaton",
+            "Bharatayuddha karya Mpu Sedah"
+          ],
+          "correctOption": 1,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Bhinneka Tunggal Ika dikutip dari Kakawin Sutasoma karya Mpu Tantular (era Majapahit), yang berarti \"berbeda-beda tetapi tetap satu\"."
+          ],
+          "tip": null,
+          "position": 3,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "twk-005"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000045",
+          "subtestId": "20000000-0000-4000-8000-000000000017",
+          "prompt": "Sila ketiga Pancasila dilambangkan dengan ...",
+          "options": [
+            "Padi dan kapas",
+            "Bintang",
+            "Rantai",
+            "Pohon beringin",
+            "Kepala banteng"
+          ],
+          "correctOption": 3,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Bintang = sila 1, rantai = sila 2, pohon beringin = sila 3, kepala banteng = sila 4, padi dan kapas = sila 5."
+          ],
+          "tip": null,
+          "position": 4,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "twk-006"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000046",
+          "subtestId": "20000000-0000-4000-8000-000000000017",
+          "prompt": "Lembaga negara yang berwenang menguji undang-undang terhadap UUD 1945 adalah ...",
+          "options": [
+            "Mahkamah Konstitusi",
+            "Komisi Yudisial",
+            "MPR",
+            "DPR",
+            "Mahkamah Agung"
+          ],
+          "correctOption": 0,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Pasal 24C ayat (1): MK menguji UU terhadap UUD. Mahkamah Agung menguji peraturan di bawah UU terhadap UU (Pasal 24A)."
+          ],
+          "tip": null,
+          "position": 5,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "twk-014"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000047",
+          "subtestId": "20000000-0000-4000-8000-000000000017",
+          "prompt": "Tanggal berdirinya Budi Utomo yang diperingati sebagai Hari Kebangkitan Nasional adalah ...",
+          "options": [
+            "28 Oktober 1928",
+            "2 Mei 1889",
+            "10 November 1945",
+            "16 Oktober 1905",
+            "20 Mei 1908"
+          ],
+          "correctOption": 4,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Budi Utomo didirikan 20 Mei 1908 oleh Dr. Soetomo dan para pelajar STOVIA."
+          ],
+          "tip": null,
+          "position": 6,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "twk-018"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000048",
+          "subtestId": "20000000-0000-4000-8000-000000000018",
+          "prompt": "Harga barang Rp200.000 didiskon 20%, lalu didiskon lagi 10%. Harga akhirnya ...",
+          "options": [
+            "Rp160.000",
+            "Rp140.000",
+            "Rp144.000",
+            "Rp150.000",
+            "Rp156.000"
+          ],
+          "correctOption": 2,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "200.000 × 0,8 × 0,9 = 144.000. Diskon bertingkat tidak dijumlah (bukan 30%)."
+          ],
+          "tip": null,
+          "position": 1,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "tiu-022"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000049",
+          "subtestId": "20000000-0000-4000-8000-000000000018",
+          "prompt": "\"Banyak instansi mengumpulkan data dalam jumlah besar, tetapi tidak semuanya mampu mengubahnya menjadi kebijakan. Tanpa pertanyaan yang jelas, data hanya menjadi tumpukan angka. Oleh karena itu, kemampuan merumuskan masalah sama pentingnya dengan kemampuan mengolah data.\"\n\nIde pokok paragraf di atas adalah ...",
+          "options": [
+            "Pengolahan data membutuhkan biaya besar",
+            "Semua instansi gagal memanfaatkan data",
+            "Instansi besar selalu memiliki banyak data",
+            "Data tidak berguna bagi instansi",
+            "Merumuskan masalah sama pentingnya dengan mengolah data"
+          ],
+          "correctOption": 4,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Ide pokok ada di kalimat terakhir yang diawali \"Oleh karena itu\". Pilihan lain tidak didukung teks atau terlalu ekstrem."
+          ],
+          "tip": null,
+          "position": 2,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "tiu-012"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000050",
+          "subtestId": "20000000-0000-4000-8000-000000000018",
+          "prompt": "2, 6, 12, 20, 30, ...",
+          "options": [
+            "40",
+            "42",
+            "44",
+            "48",
+            "36"
+          ],
+          "correctOption": 1,
+          "difficulty": "Mudah",
+          "solutionSteps": [
+            "Selisih 4, 6, 8, 10 → berikutnya +12 → 42."
+          ],
+          "tip": null,
+          "position": 3,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "tiu-013"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000051",
+          "subtestId": "20000000-0000-4000-8000-000000000018",
+          "prompt": "A, C, F, J, O, ...",
+          "options": [
+            "W",
+            "S",
+            "T",
+            "U",
+            "V"
+          ],
+          "correctOption": 3,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Posisi huruf 1, 3, 6, 10, 15 (selisih 2, 3, 4, 5) → 21 = U."
+          ],
+          "tip": null,
+          "position": 4,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "tiu-016"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000052",
+          "subtestId": "20000000-0000-4000-8000-000000000018",
+          "prompt": "Sudut terkecil antara jarum jam dan jarum menit pada pukul 03.30 adalah ...",
+          "options": [
+            "75°",
+            "90°",
+            "105°",
+            "120°",
+            "60°"
+          ],
+          "correctOption": 0,
+          "difficulty": "Sulit",
+          "solutionSteps": [
+            "|30 × 3 − 5,5 × 30| = |90 − 165| = 75°. Jarum jam ikut bergeser setengah jalan menuju angka 4."
+          ],
+          "tip": null,
+          "position": 5,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "tiu-035"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000053",
+          "subtestId": "20000000-0000-4000-8000-000000000018",
+          "prompt": "Semua pegawai bidang TI wajib mengikuti pelatihan.\nSebagian peserta pelatihan mendapat sertifikat.\nKesimpulan yang tepat adalah ...",
+          "options": [
+            "Semua pegawai bidang TI mendapat sertifikat",
+            "Sebagian pegawai bidang TI mendapat sertifikat",
+            "Tidak ada pegawai bidang TI yang mendapat sertifikat",
+            "Semua yang mendapat sertifikat adalah pegawai bidang TI",
+            "Tidak dapat ditarik kesimpulan yang pasti"
+          ],
+          "correctOption": 4,
+          "difficulty": "Sulit",
+          "solutionSteps": [
+            "Peserta yang mendapat sertifikat belum tentu pegawai bidang TI, jadi tidak ada kesimpulan pasti."
+          ],
+          "tip": null,
+          "position": 6,
+          "isActive": true,
+          "optionScores": null,
+          "sourceCode": "tiu-036"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000054",
+          "subtestId": "20000000-0000-4000-8000-000000000019",
+          "prompt": "Rekan kerja Anda sering bercanda dengan menyinggung suku tertentu. Anda ...",
+          "options": [
+            "Menjauhinya",
+            "Ikut tertawa agar suasana cair",
+            "Menegurnya secara baik-baik bahwa candaan itu bisa menyakiti orang lain",
+            "Diam saja",
+            "Melaporkannya ke media sosial"
+          ],
+          "correctOption": 2,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Menjaga kerukunan dengan menegur secara santun, bukan membiarkan atau mempermalukan."
+          ],
+          "tip": null,
+          "position": 1,
+          "isActive": true,
+          "optionScores": [
+            4,
+            1,
+            5,
+            3,
+            2
+          ],
+          "sourceCode": "tkp-017"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000055",
+          "subtestId": "20000000-0000-4000-8000-000000000019",
+          "prompt": "Anda menerima pesan berantai di grup kantor yang berisi informasi mengejutkan tetapi belum jelas sumbernya. Anda ...",
+          "options": [
+            "Mengabaikannya",
+            "Menghapusnya",
+            "Bertanya di grup apakah ini benar",
+            "Meneruskannya agar semua waspada",
+            "Mengecek kebenarannya dari sumber resmi sebelum menanggapi atau menyebarkan"
+          ],
+          "correctOption": 4,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Literasi digital: verifikasi sebelum membagikan informasi."
+          ],
+          "tip": null,
+          "position": 2,
+          "isActive": true,
+          "optionScores": [
+            3,
+            2,
+            4,
+            1,
+            5
+          ],
+          "sourceCode": "tkp-024"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000056",
+          "subtestId": "20000000-0000-4000-8000-000000000019",
+          "prompt": "Rekan meminta kata sandi akun aplikasi kepegawaian Anda karena akunnya terkunci. Anda ...",
+          "options": [
+            "Memberikannya karena ia rekan dekat",
+            "Menolak dan membantunya menghubungi admin untuk membuka akunnya",
+            "Memberikannya lalu segera mengganti kata sandi",
+            "Mengerjakan tugasnya memakai akun Anda",
+            "Menolak tanpa membantu"
+          ],
+          "correctOption": 1,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Keamanan informasi: kredensial bersifat pribadi; bantu lewat jalur yang benar."
+          ],
+          "tip": null,
+          "position": 3,
+          "isActive": true,
+          "optionScores": [
+            1,
+            5,
+            2,
+            3,
+            4
+          ],
+          "sourceCode": "tkp-025"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000057",
+          "subtestId": "20000000-0000-4000-8000-000000000019",
+          "prompt": "Anda menerima surel yang tampak dari bank, meminta Anda mengklik tautan untuk memperbarui data. Anda ...",
+          "options": [
+            "Membalas surel untuk bertanya",
+            "Menghapusnya saja",
+            "Mengklik tautan dan mengisi data",
+            "Tidak mengklik, memverifikasi lewat kanal resmi bank, dan melaporkannya ke tim TI",
+            "Meneruskannya ke rekan untuk ditanyakan"
+          ],
+          "correctOption": 3,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Waspada phishing: jangan klik, verifikasi, dan laporkan agar orang lain terlindungi."
+          ],
+          "tip": null,
+          "position": 4,
+          "isActive": true,
+          "optionScores": [
+            2,
+            4,
+            1,
+            5,
+            3
+          ],
+          "sourceCode": "tkp-027"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000058",
+          "subtestId": "20000000-0000-4000-8000-000000000019",
+          "prompt": "Anda membuat kesalahan yang menyebabkan keterlambatan proyek tim. Anda ...",
+          "options": [
+            "Mengakui kesalahan, meminta maaf, dan mengusulkan langkah perbaikan",
+            "Diam berharap tidak ada yang tahu",
+            "Menyalahkan rekan",
+            "Mengakui jika ditanya",
+            "Menyalahkan kondisi"
+          ],
+          "correctOption": 0,
+          "difficulty": "Sulit",
+          "solutionSteps": [
+            "Bertanggung jawab atas kesalahan dan fokus pada solusi."
+          ],
+          "tip": null,
+          "position": 5,
+          "isActive": true,
+          "optionScores": [
+            5,
+            2,
+            1,
+            4,
+            3
+          ],
+          "sourceCode": "tkp-036"
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000059",
+          "subtestId": "20000000-0000-4000-8000-000000000019",
+          "prompt": "Rekan kerja sering datang terlambat dan Anda diminta mengisi daftar hadirnya. Anda ...",
+          "options": [
+            "Mengisinya sesekali saja",
+            "Melaporkannya ke atasan tanpa bicara dengannya",
+            "Membiarkan tanpa komentar",
+            "Mengisinya karena solidaritas",
+            "Menolak dan mengingatkannya untuk datang tepat waktu"
+          ],
+          "correctOption": 4,
+          "difficulty": "Sedang",
+          "solutionSteps": [
+            "Jujur dan disiplin; tidak memanipulasi kehadiran."
+          ],
+          "tip": null,
+          "position": 6,
+          "isActive": true,
+          "optionScores": [
+            2,
+            4,
+            3,
+            1,
+            5
+          ],
+          "sourceCode": "tkp-038"
+        }
+      ]
     }
   ],
-  "questions": [
+  "learningResources": [
     {
-      "id": "30000000-0000-4000-8000-000000000001",
-      "subtestId": "20000000-0000-4000-8000-000000000001",
-      "prompt": "Semua anggota klub A suka membaca. Rina adalah anggota klub A. Kesimpulan yang pasti benar adalah ...",
-      "options": ["Rina suka membaca", "Rina pasti anggota klub lain", "Semua pembaca adalah anggota klub A", "Rina tidak suka membaca"],
-      "correctOption": 0,
-      "difficulty": "Mudah",
-      "solutionSteps": ["Premis pertama berlaku untuk seluruh anggota klub A.", "Rina termasuk anggota klub A, sehingga sifat suka membaca juga berlaku untuk Rina."],
-      "tip": "Pada argumen deduktif, kesimpulan berlaku pasti jika premisnya benar.",
+      "id": "cpns-kepmen-674-2026",
+      "track": "cpns",
+      "subtestKey": "framework",
+      "subtestName": "Kerangka seleksi",
+      "title": "Kepmen PANRB 674/2026",
+      "description": "Baca struktur SKD, kisi-kisi, dan ketentuan nilai pada dokumen resmi.",
+      "resourceType": "official",
+      "frameworkYear": 2026,
+      "sourceName": "KemenPANRB · JDIH",
+      "sourceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 25,
       "position": 1,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000002",
-      "subtestId": "20000000-0000-4000-8000-000000000001",
-      "prompt": "Manakah argumen yang tidak valid?",
-      "options": [
-        "Semua B adalah C. D adalah B. Jadi, D adalah C.",
-        "Jika hujan, jalanan basah. Jalanan basah. Jadi, pasti hujan.",
-        "Tidak ada X yang Y. Z adalah X. Jadi, Z bukan Y.",
-        "Semua P adalah Q. R adalah P. Jadi, R adalah Q."
-      ],
-      "correctOption": 1,
-      "difficulty": "Sedang",
-      "solutionSteps": ["Jalanan dapat basah karena penyiraman atau sebab lain, bukan hanya hujan.", "Menyimpulkan penyebab dari akibatnya merupakan kekeliruan affirming the consequent."],
-      "tip": "Akibat yang sama dapat memiliki lebih dari satu penyebab.",
+      "id": "cpns-cat-bkn",
+      "track": "cpns",
+      "subtestKey": "simulation",
+      "subtestName": "Simulasi CAT",
+      "title": "Simulasi CAT BKN",
+      "description": "Kenali antar muka CAT melalui simulasi di situs BKN; soal simulasi bukan bocoran ujian.",
+      "resourceType": "official",
+      "frameworkYear": null,
+      "sourceName": "Badan Kepegawaian Negara",
+      "sourceUrl": "https://cat.bkn.go.id/simulasi/",
+      "licenseNote": "Domain simulasi resmi dikonfirmasi melalui artikel BKN 15 Desember 2026; ketersediaan halaman simulasi belum diverifikasi langsung pada 18 Desember 2026. Tautan saja, bukan izin reproduksi.",
+      "estimatedMinutes": 30,
       "position": 2,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000003",
-      "subtestId": "20000000-0000-4000-8000-000000000001",
-      "prompt": "Jika suatu bilangan habis dibagi 6, bilangan itu habis dibagi 3. Bilangan 12 habis dibagi 6. Kesimpulan yang sah adalah ...",
-      "options": ["12 tidak habis dibagi 3", "12 habis dibagi 6 dan 9", "12 habis dibagi 3", "Semua bilangan yang habis dibagi 3 pasti habis dibagi 6"],
-      "correctOption": 2,
-      "difficulty": "Mudah",
-      "solutionSteps": ["12 memenuhi syarat pada premis pertama karena habis dibagi 6.", "Pada premis pertama, kondisi habis dibagi 6 mengakibatkan habis dibagi 3.", "Secara langsung, 12 = 3 × 4 sehingga kesimpulan tersebut benar."],
-      "tip": "Jangan membalik arah implikasi tanpa bukti tambahan.",
+      "id": "cpns-bkn-integritas",
+      "track": "cpns",
+      "subtestKey": "guide",
+      "subtestName": "Literasi informasi",
+      "title": "BKN: waspada janji kelulusan",
+      "description": "Materi resmi untuk membedakan informasi seleksi dan janji bimbel yang menyesatkan.",
+      "resourceType": "guide",
+      "frameworkYear": null,
+      "sourceName": "Badan Kepegawaian Negara",
+      "sourceUrl": "https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 10,
       "position": 3,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000004",
-      "subtestId": "20000000-0000-4000-8000-000000000002",
-      "prompt": "Sebuah tabung memiliki jari-jari 7 m dan tinggi 2 m. Berapa volume air jika tabung diisi 3/4 dari kapasitasnya? Gunakan π = 22/7.",
-      "options": ["115,5 m³", "308 m³", "231 m³", "154 m³", "462 m³"],
-      "correctOption": 2,
-      "difficulty": "Sedang",
-      "solutionSteps": ["Volume penuh = πr²t = (22/7) × 7² × 2 = 308 m³.", "Volume air = 3/4 × 308 = 231 m³."],
-      "tip": "Hitung kapasitas penuh terlebih dahulu, lalu kalikan dengan bagian yang diisi.",
+      "id": "cpns-cc-by-twk",
+      "track": "cpns",
+      "subtestKey": "external-cc-by",
+      "subtestName": "TWK eksternal berlisensi",
+      "title": "TWK kontributor · CC BY 4.0",
+      "description": "Enam soal dari berkas ini telah dikurasi ke paket eksternal IdeaLearn. Berkas sumber memuat 30 item; item di luar kurasi belum direview dan tidak otomatis diimpor.",
+      "resourceType": "external-practice",
+      "frameworkYear": null,
+      "sourceName": "GodzillaCupu dan kontributor",
+      "sourceUrl": "https://github.com/GodzillaCupu/latihan-seleksi-kerja/blob/01459b43626a3cc93b81797253c4f0685a2c4334/packages/db/seed-data/cpns-twk.json",
+      "licenseNote": "CC BY 4.0 · Atribusi: GodzillaCupu dan kontributor. Enam item yang dikurasi memiliki sourceCode dan snapshot lokal di supabase/seed/provenance/godzilla-cupu-01459b43/; item lain belum direview. Bukan soal resmi.",
+      "estimatedMinutes": 20,
+      "position": 4,
+      "isActive": true,
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "cpns-cc-by-tiu",
+      "track": "cpns",
+      "subtestKey": "external-cc-by",
+      "subtestName": "TIU eksternal berlisensi",
+      "title": "TIU kontributor · CC BY 4.0",
+      "description": "Enam soal dari berkas ini telah dikurasi ke paket eksternal IdeaLearn. Berkas sumber memuat 37 item; item di luar kurasi belum direview dan tidak otomatis diimpor.",
+      "resourceType": "external-practice",
+      "frameworkYear": null,
+      "sourceName": "GodzillaCupu dan kontributor",
+      "sourceUrl": "https://github.com/GodzillaCupu/latihan-seleksi-kerja/blob/01459b43626a3cc93b81797253c4f0685a2c4334/packages/db/seed-data/cpns-tiu.json",
+      "licenseNote": "CC BY 4.0 · Atribusi: GodzillaCupu dan kontributor. Enam item yang dikurasi memiliki sourceCode dan snapshot lokal di supabase/seed/provenance/godzilla-cupu-01459b43/; item lain belum direview. Bukan soal resmi.",
+      "estimatedMinutes": 25,
+      "position": 5,
+      "isActive": true,
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "cpns-cc-by-tkp",
+      "track": "cpns",
+      "subtestKey": "external-cc-by",
+      "subtestName": "TKP eksternal berlisensi",
+      "title": "TKP kontributor · CC BY 4.0",
+      "description": "Enam soal dari berkas ini telah dikurasi ke paket eksternal IdeaLearn. Berkas sumber memuat 45 item; item di luar kurasi belum direview dan tidak otomatis diimpor.",
+      "resourceType": "external-practice",
+      "frameworkYear": null,
+      "sourceName": "GodzillaCupu dan kontributor",
+      "sourceUrl": "https://github.com/GodzillaCupu/latihan-seleksi-kerja/blob/01459b43626a3cc93b81797253c4f0685a2c4334/packages/db/seed-data/cpns-tkp.json",
+      "licenseNote": "CC BY 4.0 · Atribusi: GodzillaCupu dan kontributor. Enam item yang dikurasi memiliki sourceCode dan snapshot lokal di supabase/seed/provenance/godzilla-cupu-01459b43/; item lain belum direview. Bukan soal resmi.",
+      "estimatedMinutes": 30,
+      "position": 6,
+      "isActive": true,
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "kedinasan-kepmen-406-2026",
+      "track": "kedinasan",
+      "subtestKey": "framework",
+      "subtestName": "Kerangka seleksi",
+      "title": "Kepmen PANRB 406/2026",
+      "description": "Baca ketentuan SKD Sekolah Kedinasan 2026 dan kategori ambang batasnya.",
+      "resourceType": "official",
+      "frameworkYear": 2026,
+      "sourceName": "KemenPANRB · JDIH",
+      "sourceUrl": "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb406.pdf",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 25,
       "position": 1,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000005",
-      "subtestId": "20000000-0000-4000-8000-000000000002",
-      "prompt": "Harga sebuah buku adalah Rp80.000,00. Jika buku tersebut didiskon 25%, harga setelah diskon adalah ...",
-      "options": ["Rp20.000,00", "Rp55.000,00", "Rp60.000,00", "Rp65.000,00", "Rp75.000,00"],
-      "correctOption": 2,
-      "difficulty": "Mudah",
-      "solutionSteps": ["Besar diskon = 25% × Rp80.000,00 = Rp20.000,00.", "Harga akhir = Rp80.000,00 − Rp20.000,00 = Rp60.000,00."],
-      "tip": "Harga setelah diskon 25% sama dengan 75% harga awal.",
+      "id": "kedinasan-ambang-2026",
+      "track": "kedinasan",
+      "subtestKey": "framework",
+      "subtestName": "Nilai ambang batas",
+      "title": "Pengumuman ambang batas Kedinasan 2026",
+      "description": "Pahami perbedaan ambang umum dan afirmasi sebelum menafsirkan hasil latihan.",
+      "resourceType": "official",
+      "frameworkYear": 2026,
+      "sourceName": "KemenPANRB",
+      "sourceUrl": "https://menpan.go.id/posts/pemerintah-tetapkan-nilai-ambang-batas-skd-sekolah-kedinasan-2026",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 15,
       "position": 2,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000006",
-      "subtestId": "20000000-0000-4000-8000-000000000002",
-      "prompt": "Rata-rata empat bilangan adalah 15. Tiga di antaranya adalah 12, 15, dan 18. Bilangan keempatnya adalah ...",
-      "options": ["12", "15", "18", "20"],
-      "correctOption": 1,
-      "difficulty": "Mudah",
-      "solutionSteps": ["Jumlah keempat bilangan = 4 × 15 = 60.", "Jumlah tiga bilangan yang diketahui = 12 + 15 + 18 = 45.", "Bilangan keempat = 60 − 45 = 15."],
-      "tip": "Ubah rata-rata menjadi jumlah total sebelum mencari data yang hilang.",
+      "id": "kedinasan-cat-bkn",
+      "track": "kedinasan",
+      "subtestKey": "simulation",
+      "subtestName": "Simulasi CAT",
+      "title": "Simulasi CAT BKN untuk SKD",
+      "description": "Latihan antar muka CAT di situs resmi; ikuti syarat dan jadwal yang berlaku di BKN.",
+      "resourceType": "official",
+      "frameworkYear": null,
+      "sourceName": "Badan Kepegawaian Negara",
+      "sourceUrl": "https://cat.bkn.go.id/simulasi/",
+      "licenseNote": "Domain simulasi resmi dikonfirmasi melalui artikel BKN; ketersediaan halaman dan jadwal simulasi belum diverifikasi langsung pada 18 Desember 2026. Periksa pengumuman terbaru BKN/instansi.",
+      "estimatedMinutes": 30,
       "position": 3,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000007",
-      "subtestId": "20000000-0000-4000-8000-000000000003",
-      "prompt": "Perpustakaan sekolah tidak hanya menyediakan buku pelajaran. Tempat ini juga menjadi ruang diskusi, pencarian referensi, dan kegiatan literasi. Dengan demikian, perpustakaan berperan sebagai pusat belajar yang mendukung berbagai kebutuhan siswa. Gagasan utama paragraf tersebut adalah ...",
-      "options": [
-        "Perpustakaan berperan sebagai pusat belajar untuk berbagai kebutuhan siswa",
-        "Buku pelajaran adalah satu-satunya koleksi perpustakaan",
-        "Diskusi siswa harus selalu dilakukan di perpustakaan",
-        "Kegiatan literasi hanya bermanfaat bagi sebagian siswa"
-      ],
-      "correctOption": 0,
-      "difficulty": "Mudah",
-      "solutionSteps": ["Kalimat pertama menyebutkan fungsi perpustakaan yang beragam.", "Kalimat terakhir merangkum peran tersebut sebagai pusat belajar bagi berbagai kebutuhan siswa."],
-      "tip": "Gagasan utama mencakup seluruh paragraf, bukan hanya satu rincian.",
+      "id": "kedinasan-detik-2025",
+      "track": "kedinasan",
+      "subtestKey": "previous-year",
+      "subtestName": "Latihan tahun sebelumnya",
+      "title": "Contoh SKD Kedinasan berlabel 2025",
+      "description": "Tautan artikel latihan pihak ketiga untuk mengenali variasi soal tahun sebelumnya.",
+      "resourceType": "external-practice",
+      "frameworkYear": 2025,
+      "sourceName": "Detik",
+      "sourceUrl": "https://www.detik.com/sumut/berita/d-8015520/30-contoh-soal-skd-kedinasan-2025-lengkap-dengan-kunci-jawaban",
+      "licenseNote": "Judul dan halaman artikel 2025 dapat dibuka pada 18 Desember 2026; seluruh kunci tidak divalidasi IdeaLearn. Bukan naskah resmi, lisensi reuse tidak diverifikasi; tautan saja dan jangan menyalin konten.",
+      "estimatedMinutes": 35,
+      "position": 4,
+      "isActive": true,
+      "licenseUrl": null
+    },
+    {
+      "id": "kedinasan-kompas-2025",
+      "track": "kedinasan",
+      "subtestKey": "guide",
+      "subtestName": "Panduan simulasi 2025",
+      "title": "Panduan akses latihan CAT Kedinasan 2025",
+      "description": "Artikel panduan lama; gunakan hanya sebagai konteks dan periksa informasi terbaru di BKN.",
+      "resourceType": "guide",
+      "frameworkYear": 2025,
+      "sourceName": "Kompas.com",
+      "sourceUrl": "https://www.kompas.com/edu/read/2025/07/23/120422871/link-latihan-soal-skd-sekolah-kedinasan-2025-klik-catbkngoid",
+      "licenseNote": "Artikel 23 Juli 2025 dapat dibuka tetapi sudah masuk arsip berbayar pada pemeriksaan 18 Desember 2026. Hanya konteks lama; lisensi reuse tidak diverifikasi dan jangan menyalin konten.",
+      "estimatedMinutes": 10,
+      "position": 5,
+      "isActive": true,
+      "licenseUrl": null
+    },
+    {
+      "id": "kedinasan-simulasicat-2025",
+      "track": "kedinasan",
+      "subtestKey": "practice",
+      "subtestName": "Latihan TKP eksternal",
+      "title": "SimulasiCAT.ID · TKP Kedinasan 2025",
+      "description": "Variasi kasus TKP dari pihak ketiga; bobot dan kunci perlu dinilai kritis.",
+      "resourceType": "external-practice",
+      "frameworkYear": 2025,
+      "sourceName": "SimulasiCAT.ID",
+      "sourceUrl": "https://simulasicat.id/15-contoh-soal-tkp-skd-sekolah-kedinasan-2025-beserta-kunci-jawaban-dan-pembahasannya-bagian-2/",
+      "licenseNote": "Halaman dapat dibuka pada 18 Desember 2026, tetapi memuat angka konteks 2025 (termasuk ambang TKP 165) dan cacat redaksional. Jangan gunakan sebagai acuan 2026; kunci tidak direview dan lisensi reuse tidak diverifikasi. Tautan saja.",
+      "estimatedMinutes": 25,
+      "position": 6,
+      "isActive": true,
+      "licenseUrl": null
+    },
+    {
+      "id": "snbt-info-2027",
+      "track": "snbt",
+      "subtestKey": "framework",
+      "subtestName": "Kerangka UTBK 2027",
+      "title": "Informasi SNPMB 2027",
+      "description": "Baca persyaratan, struktur, dan kebijakan UTBK-SNBT 2027 dari penerbit resmi.",
+      "resourceType": "official",
+      "frameworkYear": 2027,
+      "sourceName": "SNPMB",
+      "sourceUrl": "https://files.snpmb.id/web2027/Informasi%20SNPMB%202027.pdf",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 30,
       "position": 1,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000008",
-      "subtestId": "20000000-0000-4000-8000-000000000003",
-      "prompt": "Pilih kata penghubung yang tepat: “Kita harus menjaga kebersihan lingkungan. ____, sampah yang menumpuk dapat menimbulkan penyakit.”",
-      "options": ["Sebaliknya", "Dengan demikian", "Selain itu", "Contohnya"],
-      "correctOption": 0,
-      "difficulty": "Sedang",
-      "solutionSteps": ["Kalimat pertama berisi ajakan menjaga kebersihan.", "Kalimat kedua menyajikan kondisi berlawanan ketika sampah menumpuk.", "Kata ‘Sebaliknya’ menandai pertentangan antara kedua kondisi tersebut."],
-      "tip": "Tentukan hubungan makna antar-kalimat sebelum memilih konjungsi.",
+      "id": "snbt-launch-2027",
+      "track": "snbt",
+      "subtestKey": "framework",
+      "subtestName": "Pembaruan 2027",
+      "title": "Peluncuran SNPMB 2027",
+      "description": "Periksa perubahan istilah subtes dan pengumuman resmi terbaru.",
+      "resourceType": "official",
+      "frameworkYear": 2027,
+      "sourceName": "SNPMB",
+      "sourceUrl": "https://files.snpmb.id/web2027/Sipers%20Peluncuran%20SNPMB%20Tahun%202027.pdf",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 15,
       "position": 2,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
     },
     {
-      "id": "30000000-0000-4000-8000-000000000009",
-      "subtestId": "20000000-0000-4000-8000-000000000003",
-      "prompt": "Dalam kalimat “Ilmu yang dipelajari dengan sungguh-sungguh akan meresap dalam pikiran”, kata ‘meresap’ bermakna ...",
-      "options": ["masuk dan dipahami secara mendalam", "hilang tanpa bekas", "berpindah ke tempat lain", "dicetak menjadi buku"],
-      "correctOption": 0,
-      "difficulty": "Mudah",
-      "solutionSteps": ["Kata ‘meresap’ digunakan secara kiasan untuk ilmu.", "Konteks ‘dipelajari dengan sungguh-sungguh’ menunjukkan ilmu masuk dan dipahami secara mendalam."],
-      "tip": "Arti kata kiasan ditentukan oleh konteks kalimatnya.",
+      "id": "snbt-info-2026",
+      "track": "snbt",
+      "subtestKey": "previous-year",
+      "subtestName": "Kerangka tahun sebelumnya",
+      "title": "Paparan Informasi SNPMB 2026",
+      "description": "Bandingkan struktur 2026 dengan informasi 2027; jangan mencampur ketentuan keduanya.",
+      "resourceType": "official",
+      "frameworkYear": 2026,
+      "sourceName": "SNPMB",
+      "sourceUrl": "https://files.snpmb.id/web2026/Paparan%20Informasi%20SNPMB%202026%20untuk%20Peluncuran.pdf",
+      "licenseNote": "Tautan ke sumber resmi untuk dibaca/dicoba di situs penerbit; bukan klaim bahwa seluruh materi boleh direproduksi.",
+      "estimatedMinutes": 25,
       "position": 3,
-      "isActive": true
+      "isActive": true,
+      "licenseUrl": null
+    },
+    {
+      "id": "snbt-simulasi-2025",
+      "track": "snbt",
+      "subtestKey": "previous-year",
+      "subtestName": "Simulasi tahun sebelumnya",
+      "title": "Simulasi UTBK SNPMB BPPP",
+      "description": "Coba simulasi lama jika masih tersedia; label tahun dan ketentuan bisa berbeda dari 2027.",
+      "resourceType": "official",
+      "frameworkYear": 2025,
+      "sourceName": "SNPMB BPPP",
+      "sourceUrl": "https://simulasi-tes.bppp.kemdikbud.go.id/",
+      "licenseNote": "Tautan simulasi lama berlabel 2025; ketersediaan langsung belum diverifikasi pada 18 Desember 2026. Jangan samakan struktur tahun lama dengan 2026/2027; tautan saja, bukan izin reproduksi.",
+      "estimatedMinutes": 45,
+      "position": 4,
+      "isActive": true,
+      "licenseUrl": null
+    },
+    {
+      "id": "snbt-tribun-2025",
+      "track": "snbt",
+      "subtestKey": "previous-year",
+      "subtestName": "Latihan Penalaran Umum 2025",
+      "title": "Tribunnews · contoh UTBK-SNBT 2025",
+      "description": "Tautan latihan pihak ketiga untuk Penalaran Umum tahun 2025; bukan naskah resmi.",
+      "resourceType": "external-practice",
+      "frameworkYear": 2025,
+      "sourceName": "Tribunnews",
+      "sourceUrl": "https://www.tribunnews.com/pendidikan/2025/04/21/contoh-soal-utbk-snbt-2025-tes-potensi-skolastik-penalaran-umum-dan-kunci-jawaban",
+      "licenseNote": "Judul dan halaman artikel 2025 dapat dibuka pada 18 Desember 2026; seluruh kunci tidak divalidasi IdeaLearn. Bukan naskah resmi, lisensi reuse tidak diverifikasi; tautan saja dan jangan menyalin konten.",
+      "estimatedMinutes": 30,
+      "position": 5,
+      "isActive": true,
+      "licenseUrl": null
+    },
+    {
+      "id": "snbt-cnn-2025",
+      "track": "snbt",
+      "subtestKey": "previous-year",
+      "subtestName": "Latihan dan pembahasan 2025",
+      "title": "CNN Indonesia · Penalaran Umum 2025",
+      "description": "Sumber bacaan latihan eksternal; validasi kunci dan jangan menyalin materi ke aplikasi.",
+      "resourceType": "external-practice",
+      "frameworkYear": 2025,
+      "sourceName": "CNN Indonesia",
+      "sourceUrl": "https://www.cnnindonesia.com/edukasi/20250326141908-561-1213325/contoh-soal-utbk-snbt-2025-penalaran-umum-dan-pembahasannya",
+      "licenseNote": "Artikel 2025 dapat dibuka pada 18 Desember 2026 dan menyatakan menghimpun berbagai sumber. Kunci/pembahasan tidak divalidasi IdeaLearn; jangan jadikan acuan resmi. Lisensi reuse tidak diverifikasi; tautan saja.",
+      "estimatedMinutes": 30,
+      "position": 6,
+      "isActive": true,
+      "licenseUrl": null
     }
   ]
 }

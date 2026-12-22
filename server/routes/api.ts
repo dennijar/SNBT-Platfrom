@@ -4,7 +4,17 @@ import { createRequireAuth, getAuth } from '../auth';
 import type { Services } from '../drivers/types';
 import type { AppConfig } from '../config';
 import { HttpError, sendError } from '../http';
-import { answerSchema, paginationSchema, questionQuerySchema, startAttemptSchema, uuidSchema, verifyTokenSchema } from '../../shared/validation';
+import {
+  answerSchema,
+  learningProgressSchema,
+  learningQuerySchema,
+  learningResourceIdSchema,
+  paginationSchema,
+  questionQuerySchema,
+  startAttemptSchema,
+  uuidSchema,
+  verifyTokenSchema,
+} from '../../shared/validation';
 import { RATE_LIMIT_WINDOW_MS, resolveRateLimits } from '../rate-limit';
 
 export function createApiRouter(services: Services, settings: AppConfig) {
@@ -27,6 +37,22 @@ export function createApiRouter(services: Services, settings: AppConfig) {
     const query = questionQuerySchema.parse(req.query);
     const data = services.createDataDriver(getAuth(req).accessToken);
     res.json(await data.listQuestions(query));
+  });
+
+  router.get('/learning-resources', async (req, res) => {
+    const query = learningQuerySchema.parse(req.query);
+    const { user, accessToken } = getAuth(req);
+    const data = services.createDataDriver(accessToken);
+    res.json(await data.listLearningResources(user.id, query.track));
+  });
+
+  router.put('/learning-resources/:resourceId/progress', async (req, res) => {
+    const resourceId = learningResourceIdSchema.parse(req.params.resourceId);
+    const { completed } = learningProgressSchema.parse(req.body);
+    const { user, accessToken } = getAuth(req);
+    const data = services.createDataDriver(accessToken);
+    await data.setLearningResourceCompleted(user.id, resourceId, completed);
+    res.json({ ok: true });
   });
 
   router.post('/tokens/verify', attemptLimiter, async (req, res) => {
